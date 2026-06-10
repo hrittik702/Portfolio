@@ -1,0 +1,100 @@
+/* Axiforma Font face */
+@font-face {
+  font-family: "Axiforma";
+  src:
+    url("fonts/Axiforma-Regular.woff2") format("woff2"),
+    url("fonts/Axiforma-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Gilroy-Regular", sans-serif;
+}
+
+html,
+body {
+  height: 400vh;
+
+}
+
+@keyframes shrink-header {
+  from {
+    background-color: #f4e3b2;
+  }
+  to {
+    background-color: #fff;
+  }
+}
+
+header {
+  display: flex;
+  padding: 1vh 5vw;
+  justify-content: space-between;
+  height: 7vh;
+  min-height: 40px;
+  background-color: #f4e3b2;
+  /* border-bottom: 1px solid #dadada; */
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  animation-timeline: scroll();
+  align-items: center;
+  animation-range: 0px 300px;
+}
+
+header h1 {
+  text-transform: uppercase;
+  /* font-weight: 700; */
+  font-family: "Gilroy-Medium", sans-serif;
+  color: #050517;
+  font-size: 1.5rem;
+}
+
+header a {
+  text-decoration: none;
+  color: #050517;
+  /* font-weight: 500; */
+}
+
+.nav-right {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-right i {
+  display: none;
+  color: #050505;
+  font-weight: 800;
+}
+
+header a:hover {
+  text-decoration: 2px #050505 underline;
+  text-underline-offset: 5px;
+  /* text-decoration-line: ; */
+}
+
+.nav-links {
+  font-weight: 600;
+  display: flex;
+  gap: 25px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size:;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-right i {
+    display: block;
+  }
+}
