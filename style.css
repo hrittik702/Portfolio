@@ -1,3 +1,10 @@
+:root {
+  --color-primary: #f8f7f1;
+  --color-accent: #286f6c;
+  --color-hover: #edb33c;
+  --color-text: #18303d;
+}
+
 /* Axiforma Font face */
 @font-face {
   font-family: "Axiforma";
@@ -7,6 +14,30 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+}
+
+/* Roboto Font */
+.google-sans <uniquifier > {
+  font-family: "Google Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
+}
+
+.roboto <uniquifier > {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+.outfit <uniquifier > {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
 }
 
 * {
@@ -19,10 +50,20 @@
 html,
 body {
   height: 400vh;
-
+  width: 100vw;
+  overflow-x: hidden;
+  /* overflow: scroll; */
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  user-select: none;
+  scrollbar-color: var(--color-accent) var(--color-primary);
 }
 
-@keyframes shrink-header {
+@keyframes scroll {
   from {
     background-color: #f4e3b2;
   }
@@ -33,13 +74,14 @@ body {
 
 header {
   display: flex;
-  padding: 1vh 5vw;
+  padding: 1vh 7vw;
   justify-content: space-between;
-  height: 7vh;
+  height: 8vh;
   min-height: 40px;
-  background-color: #f4e3b2;
+  background-color: var(--color-primary);
   /* border-bottom: 1px solid #dadada; */
-  width: 100%;
+  width: 100vw;
+  overflow-x: hidden;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -50,21 +92,24 @@ header {
 
 header h1 {
   text-transform: uppercase;
-  /* font-weight: 700; */
-  font-family: "Gilroy-Medium", sans-serif;
-  color: #050517;
-  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: "Noto Sans JP";
+  color: var(--color-accent);
+  font-size: 2rem;
 }
 
 header a {
   text-decoration: none;
-  color: #050517;
-  /* font-weight: 500; */
+  color: var(--color-accent);
+  font-family: "Google Sans";
+  font-weight: 900;
 }
 
 .nav-right {
   display: flex;
-  gap: 25px;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav-right i {
@@ -73,9 +118,13 @@ header a {
   font-weight: 800;
 }
 
-header a:hover {
-  text-decoration: 2px #050505 underline;
+.nav-links a:hover {
+  text-decoration: 2px var(--color-hover) underline;
   text-underline-offset: 5px;
+  color: var(--color-accent);
+  transition: 0.3s ease;
+  color: var(--color-hover);
+  font-family: "Google Sans";
   /* text-decoration-line: ; */
 }
 
@@ -85,9 +134,65 @@ header a:hover {
   gap: 25px;
 }
 
-@media (max-width: 600px) {
-  header h1 {
-    font-size:;
+.phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: var(--color-accent);
+  font-weight: 900;
+}
+
+.phone i {
+  font-size: 20px;
+  color: var(--color-accent);
+}
+
+.phone span {
+}
+
+/* Main Section */
+.main {
+  display: flex;
+  /* padding: 5vh 7vw; */
+  height: 92vh;
+  width: 100%;
+  font-size: 2rem;
+  line-height: 10vh;
+  justify-content: space-between;
+  background-color: var(--color-primary);
+}
+
+.main h1 {
+  padding: 5vh 7vw;
+  font-family: "Outfit";
+  color: var(--color-text);
+}
+
+.image {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: none;
+}
+
+.main img {
+  padding: none;
+  height: auto;
+  padding-right: 10vw;
+  width: 50vw;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.contact-me {
+}
+
+@media (max-width: 700px) {
+  .phone {
+    display: none;
+  }
+
+  html {
+    height: auto;
   }
 
   .nav-links {
@@ -96,5 +201,44 @@ header a:hover {
 
   .nav-right i {
     display: block;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--color-accent);
+  }
+
+  .main {
+    flex-wrap: wrap;
+    display: flex;
+    /* align-items: flex-start; */
+    /* align-items: center; */
+  }
+
+  .nav-right i:hover {
+    text-decoration: none;
+    /* text-decoration: 2px var(--color-hover) underline; */
+    text-underline-offset: 5px;
+    color: var(--color-accent);
+    transition: 0.3s ease;
+    color: var(--color-hover);
+    font-family: "Google Sans";
+  }
+  .upper {
+    width: 100vw;
+    height: 30vh;
+  }
+  main h1 {
+    width: 100vw;
+  }
+  .image {
+    display: flex;
+    width: 100vw;
+
+    justify-content: center;
+    /* align-items: center; */
+  }
+  .image img {
+    width: 100vw;
+    height: auto;
+    padding: 0;
   }
 }
