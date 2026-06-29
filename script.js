@@ -9,7 +9,7 @@ requestAnimationFrame(raf);
 gsap.from("header i,.nav-right>a,header h1 , .nav-links a, .phone", {
   y: 10,
   opacity: 0,
-    delay:0.2,
+  delay: 0.2,
   stagger: 0.001,
 });
 
@@ -21,16 +21,14 @@ gsap.to("#mail-overlay", {
 gsap.from(".upper h1, .image img", {
   y: 10,
   opacity: 0,
-    delay:0.4,
+  delay: 0.4,
   stagger: 0.001,
 });
-
-
 
 const element = document.getElementById("glitch-text");
 
 // ⚡ Dynamic equal-length states (7 letters each)
-const states = ["STUDENT", "BUILDER"];
+const states = ["FRONT-END", "DEVELOPER"];
 let currentStateIndex = 0;
 
 // 🔤 Clean glyphs pool containing ONLY alphabet letters
@@ -77,3 +75,27 @@ function triggerGlitchTransition() {
 // Seamless 6-second loop intervals
 setTimeout(triggerGlitchTransition, 6000);
 setInterval(triggerGlitchTransition, 6000);
+
+let initialPath = `M 0 125 Q 650 125 1300 125`;
+let finalPath = `M 0 125 Q 650 125 1300 125`;
+
+const string = document.querySelector(".container");
+
+string.addEventListener("mousemove", function (dets) {
+  path = `M 0 125 Q ${dets.x} ${dets.y - 329} 1300 125`;
+  console.log(dets.x, dets.y);
+  gsap.to("svg path", {
+    attr: { d: path },
+    duration: 0.2,
+    ease: "back.out",
+  });
+  console.log(dets.y);
+});
+
+string.addEventListener("mouseleave", (dets) => {
+  gsap.to("svg path", {
+    attr: { d: finalPath },
+    duration: 2.5,
+    ease: "elastic.out(1.5,0.2)",
+  });
+});

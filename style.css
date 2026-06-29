@@ -1,6 +1,6 @@
 :root {
   /* Backgrounds */
-  --color-primary: #f8f7f1; 
+  --color-primary: #f8f7f1;
   --color-complementary: #edeff02f; /* subtle section background */
   --color-bg-dark: #21211c; /* footer / dark sections */
 
@@ -19,6 +19,10 @@
   --color-border: #c0bdaa;
 }
 
+* title {
+  border-radius: 50px;
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -26,32 +30,30 @@
   font-family: "Roboto", sans-serif;
 }
 
-*::selection{
+*::selection {
   background-color: var(--color-text);
   color: #f8f7f1;
 }
 
-body::-webkit-scrollbar{
-    width: 1vw;
+body::-webkit-scrollbar {
+  width: 1vw;
 }
 
-body::-webkit-scrollbar-track{
-  background: none;
+body::-webkit-scrollbar-track {
   border-radius: 10vw;
 }
 
-body::-webkit-scrollbar-thumb{
-  background: linear-gradient(#286f6c6f,#286f6c8f,#286f6c6f);
+body::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
   border: 0.2vw solid var(--color-primary);
   border-radius: 10vw;
 }
 
-body::-webkit-scrollbar-thumb:hover{
-  background-color: #18303d;
+body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text);
 }
 html,
 body {
-  height: 400vh;
   width: 100vw;
   overflow-x: hidden;
 }
@@ -77,10 +79,9 @@ nav {
   overflow-x: hidden;
   position: sticky;
   top: 0;
+  left: 0;
   z-index: 1000;
-  animation-timeline: scroll();
   align-items: center;
-  animation-range: 0px 300px;
 }
 
 nav h1 {
@@ -171,22 +172,21 @@ nav a {
   line-height: 5.2vw;
 }
 
-.upper h1 .head{
+.upper h1 .head {
   width: fit-content;
-  margin: 0px -.5vw; 
-  opacity: 0; 
+  margin: 0px -0.5vw;
+  opacity: 0;
   animation: typing 1s normal 0.1s forwards;
 }
 
 @keyframes typing {
-  from{
+  from {
     opacity: 0;
-  }  
-  to{
+  }
+  to {
     opacity: 1;
   }
 }
-
 
 #myName {
   color: var(--color-text);
@@ -237,8 +237,9 @@ nav a {
 
 .image img {
   display: block;
-  height: 72vh;
+  height: 72vmin;
   margin-top: -15vh;
+  margin-right: 15vw;
 }
 
 .lower-right {
@@ -251,6 +252,14 @@ nav a {
   width: 100%;
 }
 
+/* About Me Section */
+#about-me {
+  height: 100vh;
+  width: 100%;
+  background-color: #0883ff;
+}
+
+/* Projects Section */
 #projects {
   width: 100%;
   height: 100vh;
@@ -259,63 +268,164 @@ nav a {
   align-items: center;
   justify-content: space-evenly;
   background-color: var(--color-complementary);
+  position: relative;
 }
 
-#projects h1{
+#projects h1 {
   text-align: center;
   color: var(--color-text);
   margin: 2vw 0;
   font-size: 7vw;
 }
 
-#projects .project-cards{
-  width: 70%;
+.project-container {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 20vh;
-  margin: 0 0 0 2vw;
-  gap: 4vw;
+  /* align-items: center; */
+  padding-top: 10vh;
+  width: 100%;
+  height: 100%;
+  justify-content: space-evenly;
+  flex: 1;
 }
 
-.project-cards img{
-  width: 13vw;
+#projects .project-cards {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: fit-content;
+  width: 19vw;
+  background-color: #11111111;
+  padding: 1rem;
+  /* gap: 1vw; */
+  border-radius: 7px;
+}
+
+.project-cards img {
+  width: 17vw;
   align-items: center;
   height: fit-content;
-  border-radius: 10px;
+  border-radius: 3px;
 }
 
-.project-cards img:hover{
-  animation: scale-3d 0.1s ease forwards;
+.project-cards img:hover {
+  animation: scale-3d 1s ease forwards;
   border: 2px solid var(--color-hover);
 }
 
-.project-cards .info{
+.project-cards .info {
+  text-wrap: wrap;
   display: flex;
-  height: 10vw;
-  gap: 0.5vw;
+  margin-top: 1rem;
+  gap: 2;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-evenly;
 }
 
-.info h3{
+.info h3 {
   font-size: 1.5em;
   color: var(--color-text);
 }
 
-.info p{
+.info p {
   font-size: 1em;
   color: var(--color-text-muted);
 }
 
+.container {
+  width: 90vw;
+  height: 200px;
+  position: absolute;
+  bottom: -50px;
+
+  /* border: 2px solid black; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Education Section */
+#education {
+  height: 100vh;
+  width: 100%;
+  background-color: #050505;
+}
+
+#misc {
+  height: 100vh;
+  width: 100%;
+  background-color: white;
+}
+
+.misc {
+  height: 60vh;
+  width: 100%;
+}
+
+/* Footer CSS */
+footer {
+  height: 40vh;
+  align-self: flex-end;
+  width: 100%;
+  display: flex;
+  padding: 5vw 7vw;
+  background-color: var(--color-text);
+}
+
+footer label {
+  color: var(--color-primary);
+  font-size: 2vw;
+}
+
+.email {
+  display: flex;
+  height: 5vw;
+  flex-direction: column;
+  gap: 2vw;
+  width: 50vw;
+}
+
+.email input[type="email"] {
+  appearance: none;
+  background-color: var(--color-text);
+  border: none;
+  height: 5vw;
+  width: 15vw;
+  border-bottom: 2px solid var(--color-hover);
+  color: var(--color-primary);
+}
+
+.email input[type="email"]::placeholder{
+  color: var(--color-primary);
+  /* padding: 0.2vw; */
+  font-size: 1rem;
+}
+
+footer .love {
+  background-color: var(--color-specials);
+  width: 100%;
+  height: 3vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  /* letter-spacing:1rem; */
+  color: var(--color-text);
+  font-weight: 600;
+  /* font-family: ; */
+}
+
+.heart {
+  color: red;
+  text-shadow: 1px 1px 5px red;
+}
+
 @keyframes scale-3d {
-  from{
+  from {
     transform: scale(1);
   }
-  to{
-    transform: scale(1.07);
+  to {
+    transform: scale(1.05);
   }
-  
 }
 
 @media (max-width: 700px) {

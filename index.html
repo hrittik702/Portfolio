@@ -3,64 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=0.5" />
-    <title>Hrittik Maurya</title>
+    <title>Portfolio | Hrittik Maurya</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Noto+Sans+JP:wght@100..900&family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div id="main">
       <section id="hero">
+        <!-- NavBar -->
         <nav>
-          <h1 id="glitch-text">Student</h1>
+          <a href="#"><h1 id="glitch-text">Developer</h1></a>
           <div class="nav-right">
             <div class="nav-links">
-              <a href="">About Us</a>
-              <a href="#contact">Contact Me</a>
-              <a href="">Store</a>
-              <a href="">Projects</a>
-              <a href="https://github.com/hrittik702">GitHub</a>
+              <a href="#about-me">About Me</a>
+              <a href="#projects">Projects</a>
+              <a href="#education">Education</a>
+              <a href="#misc">Contact Me</a>
             </div>
-            <a href="https://github.com/hrittik702"
-              ><i class="ri-github-fill"></i
-            ></a>
-            <a href="https://www.linkedin.com/in/hrittik-maurya/"
-              ><i class="ri-linkedin-box-fill"></i
-            ></a>
-            <i class="ri-menu-fill"></i>
+            <i class="ri-menu-fill hamberger"></i>
           </div>
         </nav>
-
+        <!-- Landing Page -->
         <div class="hero-main">
           <div class="upper">
             <h1>
-              <span class="head">H</span>
-              <span class="head">e</span>
-              <span class="head">y</span>
-              <span class="head">&nbsp;</span>
-              <span class="head">T</span>
-              <span class="head">h</span>
-              <span class="head">e</span>
-              <span class="head">r</span>
-              <span class="head">e</span>
-              <br>
-              <span class="head">I</span>
-              <span class="head">'</span>
-              <span class="head">m</span>
-              <span class="head">&nbsp;</span>
-              <span class="head">H</span>
-              <span class="head">r</span>
-              <span class="head">i</span>
-              <span class="head">t</span>
-              <span class="head">t</span>
-              <span class="head">i</span>
-              <span class="head">k</span>
-              <!-- Hey There,<br />
-              I'm <span id="myName">Hrittik</span> -->
+              Hey There, <br />
+              I'm Hrittik
             </h1>
           </div>
           <div class="lower">
@@ -73,41 +53,60 @@
             <div class="image">
               <img src="hero-image.png" alt="" />
             </div>
-            <div class="lower-right">
-              <!-- Have to fill later -->
-            </div>
           </div>
         </div>
       </section>
+      <section id="about-me"></section>
       <section id="projects">
-        <h1>Projects</h1>
-         <div class="project-cards">
-          <img src="windows-11-bloom-8k-7680x4800-16834.jpg" alt="project-1">
-          <div class="info">
-            <h3>Connect Karo</h3>
-            <p>Connect Karo is a Alumni Connection Platform</p>
+        <h1 title="projects">Projects</h1>
+        <div class="project-container">
+          <div class="project-cards">
+            <img src="spotify.png" alt="project-1" />
+            <div class="info">
+              <h3>Spotify Clone</h3>
+              <p>Connect Karo is a Alumni Connection Platform</p>
+            </div>
           </div>
-         </div>
-         <div class="project-cards">
-          <img src="windows-11-bloom-8k-7680x4800-16834.jpg" alt="project-1">
-          <div class="info">
-            <h3>Connect Karo</h3>
-            <p>Connect Karo is a Alumni Connection Platform</p>
+          <div class="project-cards">
+            <img src="spotify.png" alt="project-1" />
+            <div class="info">
+              <h3>Spotify Clone</h3>
+              <p>Connect Karo is a Alumni Connection Platform</p>
+            </div>
           </div>
-         </div>
-         <div class="project-cards">
-          <img src="windows-11-bloom-8k-7680x4800-16834.jpg" alt="project-1">
-          <div class="info">
-            <h3>Connect Karo</h3>
-            <p>Connect Karo is a Alumni Connection Platform</p>
+          <div class="project-cards">
+            <img src="spotify.png" alt="project-1" />
+            <div class="info">
+              <h3>Spotify Clone</h3>
+              <p>Connect Karo is a Alumni Connection Platform</p>
+            </div>
           </div>
-         </div>
-        <!-- <div id="projects-grid">
-         
-            
-          </div> -->
-
+          <div class="project-cards">
+            <img src="spotify.png" alt="project-1" />
+            <div class="info">
+              <h3>Spotify Clone</h3>
+              <p>Connect Karo is a Alumni Connection Platform</p>
+            </div>
+          </div>
         </div>
+        <!-- <div class="container">
+          <svg width="1300" height="250">
+            <path d="M 0 125 Q 650 125 1300 125" stroke="grey" fill="transparent">
+          </svg>
+        </div> -->
+      </section>
+      <section id="education"></section>
+      <section id="misc">
+        <div class="misc"></div>
+        <footer>
+          <div class="email">
+            <label for="email">Reach Us</label>
+            <input type="email" placeholder="Enter your email"/>
+          </div>
+        </footer>
+        <!-- <div class="love">
+          made with &nbsp; <i class="fa-solid fa-heart heart"></i> &nbsp; by Hrittik Maurya
+        </div> -->
       </section>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
