@@ -253,9 +253,9 @@ nav a {
   min-height: 100vh;
   width: 100%;
   background: #f8f7f1;
-  background-size: cover;
-  background-position: center;
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Projects Section */
@@ -265,20 +265,21 @@ nav a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: center;
   background-color: #050505;
-  position: relative;
+  /* position: relative; */
 }
 
 #projects h1 {
   text-align: center;
-  color: var(--color-text);
+  color: var(--color-accent);
   margin: 2vw 0;
   font-size: 7vw;
 }
 
 .project-container {
   display: flex;
+  display: none;
   /* align-items: center; */
   padding-top: 10vh;
   width: 100%;
@@ -344,9 +345,12 @@ nav a {
 
 /* Education Section */
 #education {
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
-  background-color: #050505;
+  background-color: #f8f7f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #misc {
@@ -367,13 +371,22 @@ footer {
   width: 100%;
   display: flex;
   padding: 5vw 7vw;
-  background-image: url(footer-bg.jpg);
-  background-size: cover;
+  background : #02091d;
+  color: white;
 }
 
 footer label {
   color: var(--color-primary);
   font-size: 2vw;
+}
+
+.einput{
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-start;
+  width: 5rem;
+  height: 1rem;
 }
 
 .email {
@@ -384,21 +397,41 @@ footer label {
   width: 50vw;
 }
 
-.email input[type="email"] {
+footer input[type="email"] {
   appearance: none;
-  background-color: var(--color-text);
+  background-color: transparent;
   border: none;
-  height: 5vw;
-  width: 15vw;
+  /* height: 5vw; */
+  width: 15rem; 
+  padding: 0.5rem 0;
   border-bottom: 2px solid var(--color-hover);
   color: var(--color-primary);
 }
+
+footer input:focus{
+  appearance: none;  
+  outline: none;
+}
+
 
 .email input[type="email"]::placeholder {
   color: var(--color-primary);
   /* padding: 0.2vw; */
   font-size: 1rem;
 }
+
+.einput button{
+  appearance: none;
+  padding: 0.3rem;
+  background-color: transparent;
+  color: white;
+  outline: none;
+  border: 0;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-bottom: 2px solid var(--color-hover);
+}
+
 
 footer .love {
   background-color: var(--color-specials);
