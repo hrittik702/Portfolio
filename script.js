@@ -24,58 +24,90 @@ gsap.from(".upper h1, .image img", {
   delay: 0.4,
   stagger: 0.001,
 });
-
 const element = document.getElementById("glitch-text");
 
-// ⚡ Dynamic equal-length states (7 letters each)
+// The strings are 18 characters, not 7.
 const states = ["FRONT-END", "DEVELOPER"];
 let currentStateIndex = 0;
-
-// 🔤 Clean glyphs pool containing ONLY alphabet letters
 const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+let animationId = null;
+let cycleTimer = null;
 
 function triggerGlitchTransition() {
   const currentWord = states[currentStateIndex];
   currentStateIndex = (currentStateIndex + 1) % states.length;
   const targetWord = states[currentStateIndex];
 
-  const wordLength = targetWord.length;
   let iterations = 0;
+  // Speed multiplier: 0.5 means it takes 2 frames (approx 33ms) per character lock
+  const speed = 0.1;
 
-  const interval = setInterval(() => {
+  function animate() {
+    if (iterations >= targetWord.length) {
+      element.innerText = targetWord;
+      cancelAnimationFrame(animationId);
+      return;
+    }
+
     element.innerText = currentWord
       .split("")
       .map((letter, index) => {
-        // 1. If the animation pass has cleared this index, lock the final new character
+        // 1. Skip glitching entirely if the characters are identical
+        // This solves your "DEVELOPER" repetition issue
+        if (currentWord[index] === targetWord[index]) {
+          return targetWord[index];
+        }
+
+        // 2. Lock the new character once the iteration passes its index
         if (index < Math.floor(iterations)) {
           return targetWord[index];
         }
 
-        // 2. The exact single character currently under the glitch effect
+        // 3. Glitch the active character
         if (index === Math.floor(iterations)) {
           return glyphs[Math.floor(Math.random() * glyphs.length)];
         }
 
-        // 3. Otherwise, hold onto the old character until its turn comes
+        // 4. Hold the old character
         return letter;
       })
       .join("");
 
-    // Stop processing when the index pointer reaches the end of the word
-    if (iterations >= wordLength) {
-      clearInterval(interval);
-      element.innerText = targetWord;
-    }
+    iterations += speed;
+    animationId = requestAnimationFrame(animate);
+  }
 
-    // ⏱️ Speed setting: increments by 1 slot every few frames
-    iterations += 0.25;
-  }, 40);
+  animationId = requestAnimationFrame(animate);
 }
 
-// Seamless 6-second loop intervals
-setTimeout(triggerGlitchTransition, 6000);
-setInterval(triggerGlitchTransition, 6000);
+// Manage lifecycle to solve background tab performance issues
+function startCycle() {
+  if (!cycleTimer) {
+    cycleTimer = setInterval(triggerGlitchTransition, 6000);
+  }
+}
 
+function stopCycle() {
+  clearInterval(cycleTimer);
+  cycleTimer = null;
+  if (animationId) {
+    cancelAnimationFrame(animationId);
+    // Force snap to the target to avoid being stuck in a half-glitched state
+    element.innerText = states[currentStateIndex];
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopCycle();
+  } else {
+    startCycle();
+  }
+});
+
+// Initialize
+startCycle();
 let initialPath = `M 0 125 Q 650 125 1300 125`;
 let finalPath = `M 0 125 Q 650 125 1300 125`;
 
