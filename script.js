@@ -6,24 +6,6 @@ function raf(time) {
 // smooth scroll function
 requestAnimationFrame(raf);
 
-gsap.from("header i,.nav-right>a,header h1 , .nav-links a, .phone", {
-  y: 10,
-  opacity: 0,
-  delay: 0.2,
-  stagger: 0.001,
-});
-
-gsap.to("#mail-overlay", {
-  padding: 2,
-  opacity: 0,
-});
-
-gsap.from(".upper h1, .image img", {
-  y: 10,
-  opacity: 0,
-  delay: 0.4,
-  stagger: 0.001,
-});
 const element = document.getElementById("glitch-text");
 
 // The strings are 18 characters, not 7.
@@ -108,6 +90,8 @@ document.addEventListener("visibilitychange", () => {
 
 // Initialize
 startCycle();
+
+// String Animation
 let initialPath = `M 0 125 Q 650 125 1300 125`;
 let finalPath = `M 0 125 Q 650 125 1300 125`;
 
@@ -130,4 +114,31 @@ string.addEventListener("mouseleave", (dets) => {
     duration: 2.5,
     ease: "elastic.out(1.5,0.2)",
   });
+});
+
+const hamberg = document.querySelector(".hamberger");
+const path = document.querySelector("#hamburger-path");
+
+// Define paths
+const initialD = "M 3 5 Q 15 5 27 5 M 3 15 Q 15 15 27 15 M 3 25 Q 15 25 27 25";
+const activeD = "M 3 5 Q 15 15 27 25 M 15 15 Q 15 15 15 15 M 3 25 Q 15 15 27 5";
+
+// Create the timeline
+const tl = gsap.timeline({ paused: true });
+
+tl.to(path, {
+  attr: { d: activeD },
+  duration: 0.5,
+  ease: "power2.inOut",
+});
+
+// Click interaction
+let isClicked = false;
+hamberg.addEventListener("click", () => {
+  if (!isClicked) {
+    tl.play();
+  } else {
+    tl.reverse();
+  }
+  isClicked = !isClicked;
 });

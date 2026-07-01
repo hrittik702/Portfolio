@@ -44,11 +44,12 @@ body {
 
 #main {
   width: 100%;
+  padding-right: env(safe-area-inset-right,0px);
 }
 
 #hero {
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
   background-image: url("./Assets/hero-bg.jpg");
   background-size: cover;
   background-position: center;
@@ -255,6 +256,7 @@ nav a {
   background: #f8f7f1;
   display: flex;
   align-items: center;
+  flex-direction: column;
   justify-content: center;
 }
 
@@ -371,7 +373,7 @@ footer {
   width: 100%;
   display: flex;
   padding: 5vw 7vw;
-  background : #02091d;
+  background: #02091d;
   color: white;
 }
 
@@ -380,7 +382,7 @@ footer label {
   font-size: 2vw;
 }
 
-.einput{
+.einput {
   display: flex;
   gap: 0.5rem;
   align-items: center;
@@ -402,17 +404,16 @@ footer input[type="email"] {
   background-color: transparent;
   border: none;
   /* height: 5vw; */
-  width: 15rem; 
+  width: 15rem;
   padding: 0.5rem 0;
   border-bottom: 2px solid var(--color-hover);
   color: var(--color-primary);
 }
 
-footer input:focus{
-  appearance: none;  
+footer input:focus {
+  appearance: none;
   outline: none;
 }
-
 
 .email input[type="email"]::placeholder {
   color: var(--color-primary);
@@ -420,7 +421,7 @@ footer input:focus{
   font-size: 1rem;
 }
 
-.einput button{
+.einput button {
   appearance: none;
   padding: 0.3rem;
   background-color: transparent;
@@ -431,7 +432,6 @@ footer input:focus{
   cursor: pointer;
   border-bottom: 2px solid var(--color-hover);
 }
-
 
 footer .love {
   background-color: var(--color-specials);
@@ -461,71 +461,75 @@ footer .love {
   }
 }
 
-@media (max-width: 400px) {
-  .phone {
+.hamberger {
+  height: 2rem;
+  /* background-color: red; */
+  width: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  display: none;
+}
+
+@media (max-width: 500px) {
+  #main {
+    opacity: 1;
+  }
+
+  nav {
+    position: static;
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* #hero{
+    height: 100dvh;
+  } */
+  .nav-hover {
     display: none;
   }
 
-  html {
-    height: auto;
+  .hamberger {
+    display: contents;
   }
 
-  .lower {
-    align-items: flex-end;
+  .hero-head {
+    font-size: 4rem;
+    text-align: center;
+    text-wrap: wrap;
   }
 
-  .upper h1 {
-    font-size: 12rem;
-    line-height: 10vw;
-  }
-
-  .lower-left {
-    display: none;
-  }
-
-  .lower-right {
-    display: none;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
-  .nav-right i {
-    display: block;
-    font-size: 1.6rem;
-    font-weight: 900;
-    color: var(--color-accent);
-  }
-
-  .main {
-    display: flex;
-  }
-
-  .nav-right i:hover {
-    text-decoration: none;
-    text-underline-offset: 5px;
-    color: var(--color-accent);
-    transition: 0.3s ease;
-    color: var(--color-hover);
-    font-family: "Google Sans";
-  }
-  .upper {
-    width: 100vw;
-    height: 30vh;
-  }
-  main h1 {
-    width: 100vw;
-  }
-  .image {
-    display: flex;
-    width: fit-content;
-    height: fit-content;
-    align-items: flex-end;
+  .links {
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
   }
-  .image img {
-    height: 50vh;
-    padding: 0;
+
+  .hero-main .links > a {
+    padding: 0.7rem 1rem;
   }
+
+  .links a:first-child i {
+    color: #2ea043;
+  }
+
+  .links a:nth-child(2) i {
+    color: #0179b6;
+  }
+
+  .links a:nth-child(3) i {
+    color: var(--color-specials);
+  }
+}
+
+.me-logo {
+  width: 64px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
 }
