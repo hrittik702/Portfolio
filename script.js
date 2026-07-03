@@ -142,3 +142,33 @@ hamberg.addEventListener("click", () => {
   }
   isClicked = !isClicked;
 });
+
+const scrollbar = document.querySelector(".scrollbar");
+const thumb = document.querySelector(".thumb");
+
+function updateScrollbar() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+  const trackHeight = scrollbar.clientHeight;
+
+  // Thumb size
+  let thumbHeight =
+    (window.innerHeight / document.documentElement.scrollHeight) * trackHeight;
+
+  // Prevent extremely small thumb
+  thumbHeight = Math.max(thumbHeight, 60);
+
+  thumb.style.height = `${thumbHeight}px`;
+
+  // Thumb position
+  const maxTop = trackHeight - thumbHeight;
+  const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+
+  thumb.style.top = `${progress * maxTop}px`;
+}
+
+window.addEventListener("scroll", updateScrollbar, { passive: true });
+window.addEventListener("resize", updateScrollbar);
+
+updateScrollbar();
