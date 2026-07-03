@@ -42,9 +42,39 @@ body {
   scroll-behavior: smooth;
 }
 
+::-webkit-scrollbar {
+  width: 0;
+}
+
+.scrollbar {
+  position: fixed;
+  top: 1vw;
+  right: 0.5vw;
+  width: 10px;
+  height: calc(100vh - 2vw);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Thumb */
+.thumb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 5px black;
+  width: 60%;
+  min-height: 60px;
+
+  background: linear-gradient(180deg, #e2d7b5 0%, #c9ba84 100%);
+  border-radius: 999px;
+
+  transition: height 0.15s ease;
+}
+
 #main {
   width: 100%;
-  padding-right: env(safe-area-inset-right,0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 #hero {
@@ -167,19 +197,27 @@ nav a {
 .hero-main .links > a {
   text-decoration: none;
   color: var(--color-accent);
-  font-weight: 500;
-  font-size: 1.2rem;
+  font-weight: 900;
+  width: 50px;
+  height: 50px;
   display: flex;
-  gap: 0.7rem;
   align-items: center;
   justify-content: center;
   background: var(--color-complementary);
-  padding: 0.7rem 2rem;
-  border-radius: 0.6rem;
+  border-radius: 50%;
   position: relative;
+  /* padding: 0.6rem 0.8rem; */
   z-index: 0;
   overflow: hidden;
   transition: 0.4s all ease;
+}
+
+#leetcode {
+  padding: 0.6rem 0.6rem;
+}
+
+.links i {
+  font-size: 1.5rem;
 }
 
 .links a:hover {
@@ -211,6 +249,26 @@ nav a {
   transform: translateX(0);
   transform: 0.4s all ease;
 }
+
+.links > a:hover i{
+  color: black;
+  transition: 0.3s ease;
+}
+
+#leetcode img {
+  width: 35px;
+  height: 35px;
+  /* 1. Set the initial color to light mint (#f1fffe) */
+  filter: brightness(0%) contrast(100%) invert(99%) sepia(5%) saturate(884%)
+    hue-rotate(124deg) brightness(103%) contrast(102%);
+  transition: filter 0.3s ease;
+}
+
+#leetcode:hover img {
+  /* 2. Force the image to pure black on hover */
+  filter: brightness(0%) contrast(100%);
+}
+
 
 .tagline {
   font-size: 1.1rem;
