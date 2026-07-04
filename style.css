@@ -40,11 +40,12 @@ body {
   width: 100vw;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  background-image: url(./Assets/vecteezy_add-a-sleek-modern-touch-with-this-dark-blue-and-violet_46970651.jpg);
+  background-size: cover;
+  /* background-position: center; */
+  background-repeat: 0;
 }
 
-::-webkit-scrollbar {
-  width: 0;
-}
 
 .scrollbar {
   position: fixed;
@@ -75,6 +76,7 @@ body {
 #main {
   width: 100%;
   padding-right: env(safe-area-inset-right, 0px);
+  /* display: none; */
 }
 
 #hero {
@@ -188,6 +190,14 @@ nav a {
   font-size: 5vw;
 }
 
+/* .hero-head span{
+  -webkit-text-stroke-width: 1px;
+  text-shadow: inset 0 0 5px white;
+  -webkit-text-stroke-color: white;
+  -webkit-text-fill-color: transparent;
+  font-family : 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+} */
+
 .links {
   display: flex;
   gap: 2vw;
@@ -250,7 +260,7 @@ nav a {
   transform: 0.4s all ease;
 }
 
-.links > a:hover i{
+.links > a:hover i {
   color: black;
   transition: 0.3s ease;
 }
@@ -268,7 +278,6 @@ nav a {
   /* 2. Force the image to pure black on hover */
   filter: brightness(0%) contrast(100%);
 }
-
 
 .tagline {
   font-size: 1.1rem;
@@ -325,82 +334,51 @@ nav a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background-color: #050505;
+  /* justify-content: center; */
+  background-color: white;
   /* position: relative; */
 }
 
 #projects h1 {
   text-align: center;
-  color: var(--color-accent);
-  margin: 2vw 0;
+  color: black;
+  margin: 5rem 0 0 0;
   font-size: 7vw;
 }
 
-.project-container {
-  display: flex;
-  display: none;
-  /* align-items: center; */
-  padding-top: 10vh;
+#project-container {
   width: 100%;
   height: 100%;
+  display: flex;
+  align-items: center;
   justify-content: space-evenly;
-  flex: 1;
+  gap: 3rem;
 }
 
-#projects .project-cards {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: fit-content;
-  width: 19vw;
-  background-color: #11111111;
+.project-card {
+  width: fit-content;
+  background: blur(100px);
+  background-color: #78abf240;
   padding: 1rem;
-  /* gap: 1vw; */
-  border-radius: 7px;
+  border-radius: 5px;
+  position: relative;
 }
 
-.project-cards img {
-  width: 17vw;
-  align-items: center;
-  height: fit-content;
-  border-radius: 3px;
+.project-card a {
+  text-decoration: none;
+  font-weight: 600;
+  color: black;
 }
 
-.project-cards img:hover {
-  animation: scale-3d 1s ease forwards;
-  border: 2px solid var(--color-hover);
+.project-card h2 {
+  color: black;
 }
 
-.project-cards .info {
-  text-wrap: wrap;
-  display: flex;
-  margin-top: 1rem;
-  gap: 2;
-  flex-direction: column;
-  justify-content: space-evenly;
-}
-
-.info h3 {
-  font-size: 1.5em;
-  color: var(--color-text);
-}
-
-.info p {
-  font-size: 1em;
-  color: var(--color-text-muted);
-}
-
-.container {
-  width: 90vw;
-  height: 200px;
-  position: absolute;
-  bottom: -50px;
-
-  /* border: 2px solid black; */
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.project-card img {
+  width: fit-content;
+  height: 10rem;
+  margin: 2vw 0;
+  border-radius: 5px;
 }
 
 /* Education Section */
