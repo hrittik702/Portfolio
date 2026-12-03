@@ -6,12 +6,26 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta
-      name="description"
-      content="Hrittik Maurya, full-stack developer in Gorakhpur. Explore React and Node.js applications, source code and résumé."
-    />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>Hrittik Maurya — Full-stack developer</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("hm-portfolio-theme");
+          var resolved =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia &&
+                  window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.style.colorScheme = resolved;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!--app-head-->
     <script type="module" src="/src/main.jsx"></script>
   </head>
   <body id="top">

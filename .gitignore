@@ -1,5 +1,11 @@
 .vercel
-spotify.png
-misc.txt
 node_modules/
 dist/
+dist-ssr/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

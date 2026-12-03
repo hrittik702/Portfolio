@@ -1,41 +1,58 @@
-import { useEffect } from "react";
-import Navigation from "./Navigation.jsx";
-import Projects from "./Projects.jsx";
-import { Hero, About, Education, Contact } from "./Sections.jsx";
+import { Suspense, lazy } from "react";
+import { Route, Router, Switch } from "wouter";
+import { ThemeProvider } from "./hooks/useTheme.js";
+import RootLayout from "./components/layout/RootLayout.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import { importers, resolvedPages } from "./routes/lazyPages.js";
 
-export default function App() {
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { isIntersecting, target } of entries) {
-          if (isIntersecting) {
-            target.classList.add("entered");
-            observer.unobserve(target);
-          }
-        }
-      },
-      { threshold: 0.12 },
-    );
-    document
-      .querySelectorAll(".project-card, .tool-group, .timeline-item")
-      .forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
+const LazyProjects = lazy(importers.projects);
+const LazyProjectDetail = lazy(importers.projectDetail);
+const LazyResearch = lazy(importers.research);
+const LazyResearchDetail = lazy(importers.researchDetail);
+const LazyAbout = lazy(importers.about);
+const LazyResume = lazy(importers.resume);
+const LazyNotFound = lazy(importers.notFound);
+
+export default function App({ ssrPath, ssrPages } = {}) {
+  const routerProps = ssrPath ? { ssrPath } : {};
+  const pages = ssrPages || resolvedPages;
+
+  const ProjectsComp = pages.projects || LazyProjects;
+  const ProjectDetailComp = pages.projectDetail || LazyProjectDetail;
+  const ResearchComp = pages.research || LazyResearch;
+  const ResearchDetailComp = pages.researchDetail || LazyResearchDetail;
+  const AboutComp = pages.about || LazyAbout;
+  const ResumeComp = pages.resume || LazyResume;
+  const NotFoundComp = pages.notFound || LazyNotFound;
 
   return (
-    <>
-      <a className="skip" href="#projects">
-        Skip to work
-      </a>
-      <Navigation />
-      <main>
-        <Hero />
-        <Projects />
-        <About />
-        <Education />
-      </main>
-      <Contact />
-    </>
+    <Router {...routerProps}>
+      <ThemeProvider>
+        <RootLayout>
+          <Suspense
+            fallback={
+              <div className="shell py-16 font-mono-tech text-xs text-[var(--text-muted)]">
+                LOADING MODULE...
+              </div>
+            }
+          >
+            <Switch>
+              <Route path="/" component={HomePage} />
+              <Route path="/projects" component={ProjectsComp} />
+              <Route path="/projects/:slug">
+                {(params) => <ProjectDetailComp slug={params.slug} />}
+              </Route>
+              <Route path="/research" component={ResearchComp} />
+              <Route path="/research/:slug">
+                {(params) => <ResearchDetailComp slug={params.slug} />}
+              </Route>
+              <Route path="/about" component={AboutComp} />
+              <Route path="/resume" component={ResumeComp} />
+              <Route component={NotFoundComp} />
+            </Switch>
+          </Suspense>
+        </RootLayout>
+      </ThemeProvider>
+    </Router>
   );
 }
