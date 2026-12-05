@@ -2,7 +2,8 @@ export const profile = {
   name: "Hrittik Maurya",
   handle: "hrittik702",
   role: "Full-Stack Developer",
-  headline: "Engineering end-to-end web systems, relational & document backends, and time-series ML.",
+  headline:
+    "Engineering end-to-end web systems, relational & document backends, and time-series ML.",
   shortIntro:
     "Full-stack developer building role-verified React portals, Express + SQL/NoSQL applications, and C++ algorithmic solutions—alongside ongoing deep-learning research on environmental time-series imputation.",
   location: "Gorakhpur · Uttar Pradesh, India",
@@ -21,7 +22,7 @@ export const profile = {
   },
   legacyResumePdf: {
     href: "/Assets/Hrittik_Maurya_Resume.pdf",
-    note: "Archived PDF edition (earlier frontend-focused draft). Use the structured web dossier above or Print-to-PDF for current full-stack project alignment until the updated PDF file is uploaded.",
+    note: "Earlier frontend résumé. For my current full-stack projects, print the web résumé above.",
   },
   socials: {
     github: {

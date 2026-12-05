@@ -36,3 +36,9 @@ jobs:
 
       - name: Build production & multi-route SSR output
         run: npm run build
+
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify production pages and interactions
+        run: npm run test:e2e

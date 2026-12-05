@@ -1,58 +1,78 @@
-import { Suspense, lazy } from "react";
-import { Route, Router, Switch } from "wouter";
+import { useCallback, useEffect, useState } from "react";
 import { ThemeProvider } from "./hooks/useTheme.js";
 import RootLayout from "./components/layout/RootLayout.jsx";
 import HomePage from "./pages/HomePage.jsx";
-import { importers, resolvedPages } from "./routes/lazyPages.js";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+import { isValidPortfolioPath } from "./routes/seo.js";
 
-const LazyProjects = lazy(importers.projects);
-const LazyProjectDetail = lazy(importers.projectDetail);
-const LazyResearch = lazy(importers.research);
-const LazyResearchDetail = lazy(importers.researchDetail);
-const LazyAbout = lazy(importers.about);
-const LazyResume = lazy(importers.resume);
-const LazyNotFound = lazy(importers.notFound);
+const TRACKED_SECTIONS = ["projects", "research", "about", "resume", "contact"];
 
-export default function App({ ssrPath, ssrPages } = {}) {
-  const routerProps = ssrPath ? { ssrPath } : {};
-  const pages = ssrPages || resolvedPages;
+function getClientPathname() {
+  if (typeof window === "undefined") return "/";
+  return window.location.pathname || "/";
+}
 
-  const ProjectsComp = pages.projects || LazyProjects;
-  const ProjectDetailComp = pages.projectDetail || LazyProjectDetail;
-  const ResearchComp = pages.research || LazyResearch;
-  const ResearchDetailComp = pages.researchDetail || LazyResearchDetail;
-  const AboutComp = pages.about || LazyAbout;
-  const ResumeComp = pages.resume || LazyResume;
-  const NotFoundComp = pages.notFound || LazyNotFound;
+export default function App({ ssrPath }) {
+  const pathname = ssrPath ?? getClientPathname();
+  const isNotFound = !isValidPortfolioPath(pathname);
+  const [expandedProjectSlug, setExpandedProjectSlug] = useState(null);
+  const [activeSection, setActiveSection] = useState("");
+
+  const handleToggleProject = useCallback((slug) => {
+    setExpandedProjectSlug((prev) => (prev === slug ? null : slug));
+  }, []);
+
+  const handleSelectProjectFromPalette = useCallback((slug) => {
+    setExpandedProjectSlug(slug);
+  }, []);
+
+  useEffect(() => {
+    if (isNotFound || typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
+
+    const elements = TRACKED_SECTIONS.map((id) =>
+      document.getElementById(id),
+    ).filter(Boolean);
+
+    if (elements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.05, 0.25, 0.5],
+      },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [isNotFound]);
 
   return (
-    <Router {...routerProps}>
-      <ThemeProvider>
-        <RootLayout>
-          <Suspense
-            fallback={
-              <div className="shell py-16 font-mono-tech text-xs text-[var(--text-muted)]">
-                LOADING MODULE...
-              </div>
-            }
-          >
-            <Switch>
-              <Route path="/" component={HomePage} />
-              <Route path="/projects" component={ProjectsComp} />
-              <Route path="/projects/:slug">
-                {(params) => <ProjectDetailComp slug={params.slug} />}
-              </Route>
-              <Route path="/research" component={ResearchComp} />
-              <Route path="/research/:slug">
-                {(params) => <ResearchDetailComp slug={params.slug} />}
-              </Route>
-              <Route path="/about" component={AboutComp} />
-              <Route path="/resume" component={ResumeComp} />
-              <Route component={NotFoundComp} />
-            </Switch>
-          </Suspense>
-        </RootLayout>
-      </ThemeProvider>
-    </Router>
+    <ThemeProvider>
+      <RootLayout
+        pathname={pathname}
+        isNotFound={isNotFound}
+        activeSection={activeSection}
+        onSelectProject={handleSelectProjectFromPalette}
+      >
+        {isNotFound ? (
+          <NotFoundPage />
+        ) : (
+          <HomePage
+            expandedProjectSlug={expandedProjectSlug}
+            onToggleProject={handleToggleProject}
+          />
+        )}
+      </RootLayout>
+    </ThemeProvider>
   );
 }

@@ -1,45 +1,112 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation } from "wouter";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "../../content/profile.js";
 import { featuredProjects } from "../../content/projects.js";
-import { researchStudies } from "../../content/research.js";
 import { useTheme } from "../../hooks/useTheme.js";
 import { useCopyEmail } from "../../hooks/useCopyEmail.js";
 import { IconArrowRight, IconClose } from "./Icons.jsx";
 
-export default function CommandPalette({ open, onClose }) {
+export default function CommandPalette({
+  open,
+  onClose,
+  onSelectProject,
+  isNotFound = false,
+}) {
   const dialogRef = useRef(null);
   const inputRef = useRef(null);
-  const [, navigate] = useLocation();
   const { setThemePreference } = useTheme();
   const { copy } = useCopyEmail(profile.email);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const jumpToSection = useCallback(
+    (sectionId) => {
+      if (isNotFound) {
+        window.location.assign(sectionId === "top" ? "/" : `/#${sectionId}`);
+        return;
+      }
+      const reduced =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+      if (sectionId === "top") {
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        window.history.replaceState(null, "", "/");
+        return;
+      }
+
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        window.history.replaceState(null, "", `#${sectionId}`);
+      }
+    },
+    [isNotFound],
+  );
+
   const actions = useMemo(
     () => [
-      { id: "nav-home", group: "Navigate", label: "Home — Overview", hint: "/", run: () => navigate("/") },
-      { id: "nav-projects", group: "Navigate", label: "Projects — Systems Catalog", hint: "/projects", run: () => navigate("/projects") },
-      { id: "nav-research", group: "Navigate", label: "Research — Time-Series ML", hint: "/research", run: () => navigate("/research") },
-      { id: "nav-about", group: "Navigate", label: "About — Bio, Toolkit & C++ DSA", hint: "/about", run: () => navigate("/about") },
-      { id: "nav-resume", group: "Navigate", label: "Résumé — Engineering Dossier", hint: "/resume", run: () => navigate("/resume") },
+      {
+        id: "nav-top",
+        group: "Section",
+        label: "Top — Overview",
+        hint: "#top",
+        run: () => jumpToSection("top"),
+      },
+      {
+        id: "nav-projects",
+        group: "Section",
+        label: "Projects — Full-Stack Systems",
+        hint: "#projects",
+        run: () => jumpToSection("projects"),
+      },
+      {
+        id: "nav-research",
+        group: "Section",
+        label: "Research — Air-Pollution Time-Series ML",
+        hint: "#research",
+        run: () => jumpToSection("research"),
+      },
+      {
+        id: "nav-about",
+        group: "Section",
+        label: "About — Bio, Toolkit & C++ DSA",
+        hint: "#about",
+        run: () => jumpToSection("about"),
+      },
+      {
+        id: "nav-education",
+        group: "Section",
+        label: "Education & Campus Engineering",
+        hint: "#education",
+        run: () => jumpToSection("education"),
+      },
+      {
+        id: "nav-resume",
+        group: "Section",
+        label: "Résumé — Engineering Dossier",
+        hint: "#resume",
+        run: () => jumpToSection("resume"),
+      },
+      {
+        id: "nav-contact",
+        group: "Section",
+        label: "Contact — Email & Profiles",
+        hint: "#contact",
+        run: () => jumpToSection("contact"),
+      },
       ...featuredProjects.map((p) => ({
         id: `proj-${p.slug}`,
-        group: "Case Studies",
+        group: "Case Study",
         label: `${p.name} — ${p.category}`,
-        hint: `/projects/${p.slug}`,
-        run: () => navigate(`/projects/${p.slug}`),
-      })),
-      ...researchStudies.map((r) => ({
-        id: `res-${r.slug}`,
-        group: "Research",
-        label: r.shortTitle,
-        hint: `/research/${r.slug}`,
-        run: () => navigate(`/research/${r.slug}`),
+        hint: `#project-${p.slug}`,
+        run: () => {
+          onSelectProject?.(p.slug);
+          requestAnimationFrame(() => jumpToSection(`project-${p.slug}`));
+        },
       })),
       {
         id: "act-copy-email",
-        group: "Actions",
+        group: "Action",
         label: `Copy Email (${profile.email})`,
         hint: "Clipboard",
         run: () => copy(),
@@ -48,14 +115,14 @@ export default function CommandPalette({ open, onClose }) {
         id: "theme-light",
         group: "Theme",
         label: "Switch to Light Theme",
-        hint: "Chalk",
+        hint: "Paper",
         run: () => setThemePreference("light"),
       },
       {
         id: "theme-dark",
         group: "Theme",
         label: "Switch to Dark Theme",
-        hint: "Carbon",
+        hint: "Evergreen",
         run: () => setThemePreference("dark"),
       },
       {
@@ -66,7 +133,7 @@ export default function CommandPalette({ open, onClose }) {
         run: () => setThemePreference("system"),
       },
     ],
-    [copy, navigate, setThemePreference],
+    [copy, jumpToSection, onSelectProject, setThemePreference],
   );
 
   const filtered = useMemo(() => {
@@ -95,14 +162,16 @@ export default function CommandPalette({ open, onClose }) {
 
   function executeItem(item) {
     if (!item) return;
-    item.run();
     onClose();
+    item.run();
   }
 
   function handleKeyDown(event) {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setActiveIndex((prev) => (filtered.length ? (prev + 1) % filtered.length : 0));
+      setActiveIndex((prev) =>
+        filtered.length ? (prev + 1) % filtered.length : 0,
+      );
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       setActiveIndex((prev) =>
@@ -125,7 +194,9 @@ export default function CommandPalette({ open, onClose }) {
       className="m-auto w-[min(92vw,36rem)] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0 text-[var(--text-primary)] shadow-2xl backdrop:bg-black/55 backdrop:backdrop-blur-xs"
     >
       <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-3">
-        <span className="font-mono-tech text-xs text-[var(--accent-signal)]">CMD</span>
+        <span className="font-mono-tech text-xs text-[var(--accent-signal)]">
+          CMD
+        </span>
         <input
           ref={inputRef}
           type="text"
@@ -135,7 +206,7 @@ export default function CommandPalette({ open, onClose }) {
             setActiveIndex(0);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Jump to page, case study, research, or theme..."
+          placeholder="Jump to section, project case study, or theme..."
           aria-label="Filter commands"
           className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
         />
@@ -143,7 +214,7 @@ export default function CommandPalette({ open, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close command palette"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-hairline)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-hairline)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         >
           <IconClose className="h-4 w-4" />
         </button>
@@ -156,7 +227,7 @@ export default function CommandPalette({ open, onClose }) {
       >
         {filtered.length === 0 ? (
           <li className="px-3 py-6 text-center text-sm text-[var(--text-muted)]">
-            No matching routes or actions found.
+            No matching sections or actions found.
           </li>
         ) : (
           filtered.map((item, idx) => {

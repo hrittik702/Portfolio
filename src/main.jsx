@@ -1,26 +1,19 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
-import { preloadRouteModule } from "./routes/lazyPages.js";
 import "./styles/main.css";
 
-async function bootstrap() {
-  const root = document.getElementById("root");
-  if (!root) return;
+const rootEl = document.getElementById("root");
+const hasSsrMarkup = rootEl && rootEl.firstElementChild !== null;
 
-  await preloadRouteModule(window.location.pathname);
+const appTree = (
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
 
-  const tree = (
-    <StrictMode>
-      <App />
-    </StrictMode>
-  );
-
-  if (root.hasChildNodes()) {
-    hydrateRoot(root, tree);
-  } else {
-    createRoot(root).render(tree);
-  }
+if (hasSsrMarkup) {
+  hydrateRoot(rootEl, appTree);
+} else if (rootEl) {
+  createRoot(rootEl).render(appTree);
 }
-
-bootstrap();

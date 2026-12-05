@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20.11.0"
+    "node": "^22.12.0 || >=24"
   },
   "scripts": {
     "dev": "vite",
@@ -12,13 +12,12 @@
     "preview": "vite preview",
     "lint": "eslint src scripts prerender.js vite.config.js",
     "typecheck": "tsc -p jsconfig.json --noEmit",
-    "test": "vitest run",
+    "test": "vitest run tests/routes.test.js",
     "test:e2e": "playwright test"
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "wouter": "^3.13.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",

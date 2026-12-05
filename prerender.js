@@ -1,88 +1,89 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { build } from "vite";
+import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { build } from "vite";
-import { SITE_URL, getAllPrerenderRoutes } from "./src/routes/seo.js";
+import { getAllPrerenderRoutes } from "./src/routes/seo.js";
 
-const ssrOutDir = path.resolve("dist-ssr");
+const ROOT_DIR = process.cwd();
+const DIST_DIR = path.resolve(ROOT_DIR, "dist");
+const SSR_OUT_DIR = path.resolve(ROOT_DIR, ".ssr-tmp");
 
-await build({
-  logLevel: "warn",
-  build: {
-    ssr: "src/entry-server.jsx",
-    outDir: ssrOutDir,
-    emptyOutDir: true,
-  },
-});
-
-try {
-  const template = await readFile("dist/index.html", "utf8");
-  if (!template.includes("<!--app-head-->")) {
-    throw new Error("Missing <!--app-head--> marker in dist/index.html");
-  }
-  if (!template.includes('<div id="root"></div>')) {
-    throw new Error('Missing <div id="root"></div> marker in dist/index.html');
+async function main() {
+  const templatePath = path.join(DIST_DIR, "index.html");
+  if (!fs.existsSync(templatePath)) {
+    throw new Error("dist/index.html missing. Run vite build before prerender.");
   }
 
-  const serverEntryUrl = pathToFileURL(
-    path.join(ssrOutDir, "entry-server.js"),
-  ).href;
-  const { initSsrPages, render } = await import(serverEntryUrl);
-  await initSsrPages();
+  const templateHtml = fs.readFileSync(templatePath, "utf8");
+
+  await build({
+    build: {
+      ssr: "src/entry-server.jsx",
+      outDir: ".ssr-tmp",
+      emptyOutDir: true,
+      rollupOptions: {
+        output: {
+          entryFileNames: "entry-server.mjs",
+        },
+      },
+    },
+    logLevel: "silent",
+  });
+
+  const ssrEntryPath = path.join(SSR_OUT_DIR, "entry-server.mjs");
+  const { render } = await import(pathToFileURL(ssrEntryPath).href);
 
   const routes = getAllPrerenderRoutes();
+  const buildDate = new Date().toISOString().split("T")[0];
 
-  for (const route of routes) {
+  for (const route of [...routes, "/404"]) {
     const { appHtml, headHtml } = render(route);
-    const pageHtml = template
-      .replace("<!--app-head-->", () => headHtml)
-      .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
+    const html = templateHtml
+      .replace("<!--app-head-->", headHtml)
+      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
-    const outPath =
+    const targetPath =
       route === "/"
-        ? path.join("dist", "index.html")
-        : route === "/404"
-          ? path.join("dist", "404.html")
-          : path.join("dist", route.slice(1), "index.html");
+        ? path.join(DIST_DIR, "index.html")
+        : path.join(DIST_DIR, "404.html");
 
-    await mkdir(path.dirname(outPath), { recursive: true });
-    await writeFile(outPath, pageHtml, "utf8");
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    fs.writeFileSync(targetPath, html, "utf8");
   }
 
-  // Generate sitemap.xml (excluding /404) and robots.txt
-  const indexableRoutes = routes.filter((r) => r !== "/404");
-  const today = new Date().toISOString().split("T")[0];
-  const sitemapXml = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...indexableRoutes.map((route) => {
-      const loc = route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
-      const priority =
-        route === "/"
-          ? "1.0"
-          : route === "/projects" || route === "/resume"
-            ? "0.9"
-            : "0.8";
-      return `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
-    }),
-    "</urlset>",
-    "",
-  ].join("\n");
+  const sitemapEntries = routes
+    .map(
+      (route) => `  <url>
+    <loc>https://portfolio-hrittik.vercel.app${route}</loc>
+    <lastmod>${buildDate}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>`,
+    )
+    .join("\n");
 
-  const robotsTxt = [
-    "User-agent: *",
-    "Allow: /",
-    "",
-    `Sitemap: ${SITE_URL}/sitemap.xml`,
-    "",
-  ].join("\n");
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapEntries}
+</urlset>
+`;
+  fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"), sitemapXml, "utf8");
 
-  await writeFile(path.join("dist", "sitemap.xml"), sitemapXml, "utf8");
-  await writeFile(path.join("dist", "robots.txt"), robotsTxt, "utf8");
+  const robotsTxt = `User-agent: *
+Allow: /
 
-  console.log(
-    `Prerendered ${routes.length} routes + sitemap.xml + robots.txt cleanly.`,
-  );
-} finally {
-  await rm(ssrOutDir, { recursive: true, force: true });
+Sitemap: https://portfolio-hrittik.vercel.app/sitemap.xml
+`;
+  fs.writeFileSync(path.join(DIST_DIR, "robots.txt"), robotsTxt, "utf8");
+
+  console.log("Prerendered single-page index.html + 404.html + sitemap.xml + robots.txt cleanly.");
 }
+
+main()
+  .catch((err) => {
+    console.error("Prerender failed:", err);
+    process.exitCode = 1;
+  })
+  .finally(() => {
+    fs.rmSync(SSR_OUT_DIR, { recursive: true, force: true });
+  });

@@ -44,7 +44,7 @@ export const engineeringActivities = [
     organization: "Software Development Club (SDC) & CSA · REC Ambedkar Nagar",
     type: "Technical Community",
     summary:
-      "Active participant in campus software development initiatives, peer code reviews, and student technical activities.",
+      "Member of the campus Software Development Club and Council of Students & Activities.",
   },
   {
     id: "ml-research",
@@ -53,7 +53,7 @@ export const engineeringActivities = [
     type: "Applied ML Research",
     summary:
       "Exploring ML baselines, CNNs, and Transformer architectures for reconstructing missing observations in environmental sensor time series.",
-    internalRoute: "/research/air-pollution-timeseries-imputation",
+    internalRoute: "#research",
   },
 ];
 
@@ -66,7 +66,11 @@ export const dsaHighlights = {
   domains: [
     {
       topic: "Arrays & Two-Pointer Scanning",
-      examples: ["0001 — Two Sum", "0088 — Merge Sorted Array", "0066 — Plus One"],
+      examples: [
+        "0001 — Two Sum",
+        "0088 — Merge Sorted Array",
+        "0066 — Plus One",
+      ],
       focus: "In-place merging, index invariants, and boundary handling",
     },
     {
@@ -77,12 +81,18 @@ export const dsaHighlights = {
     {
       topic: "Heaps (Priority Queues) & Sorting",
       examples: ["1464 — Maximum Product of Two Elements"],
-      focus: "Top-K selection using std::priority_queue vs. full O(n log n) sort",
+      focus:
+        "Top-K selection using std::priority_queue vs. full O(n log n) sort",
     },
     {
       topic: "Dynamic Programming, Recursion & Memoization",
-      examples: ["0509 — Fibonacci Number", "0507 — Perfect Number", "0007 — Reverse Integer"],
-      focus: "Overlapping subproblems, state transitions, and integer overflow guards",
+      examples: [
+        "0509 — Fibonacci Number",
+        "0507 — Perfect Number",
+        "0007 — Reverse Integer",
+      ],
+      focus:
+        "Overlapping subproblems, state transitions, and integer overflow guards",
     },
   ],
 };

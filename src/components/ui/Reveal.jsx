@@ -7,7 +7,6 @@ import { useEffect, useRef } from "react";
  * - Only animates elements starting below the viewport when reduced-motion is off.
  */
 export default function Reveal({
-  as: Tag = "div",
   className = "",
   delay = 0,
   children,
@@ -54,8 +53,8 @@ export default function Reveal({
   }, [delay]);
 
   return (
-    <Tag ref={ref} className={className} {...rest}>
+    <div ref={ref} className={className} {...rest}>
       {children}
-    </Tag>
+    </div>
   );
 }

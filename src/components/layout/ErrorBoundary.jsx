@@ -32,7 +32,7 @@ export default class ErrorBoundary extends Component {
               <a href="/" className="btn-primary">
                 Return to Home
               </a>
-              <a href="/projects" className="btn-secondary">
+              <a href="/#projects" className="btn-secondary">
                 Browse Projects
               </a>
             </div>

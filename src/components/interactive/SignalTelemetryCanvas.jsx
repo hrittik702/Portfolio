@@ -10,7 +10,10 @@ import { useEffect, useRef, useState } from "react";
 export default function SignalTelemetryCanvas({ className = "" }) {
   const canvasRef = useRef(null);
   const pointerXRef = useRef(null);
-  const [readout, setReadout] = useState({ mode: "LIVE RECONSTRUCTION", gap: "t=[0.38..0.64]" });
+  const [readout, setReadout] = useState({
+    mode: "Illustrative reconstruction",
+    gap: "t=[0.38..0.64]",
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -21,28 +24,27 @@ export default function SignalTelemetryCanvas({ className = "" }) {
     let rafId = 0;
     let inView = true;
     let phase = 0;
-    const reducedMotion = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reducedMotion = preference.matches;
 
     function getPalette() {
       const dark = document.documentElement.dataset.theme === "dark";
       return dark
         ? {
             grid: "rgba(243, 245, 248, 0.06)",
-            observed: "#4cc9f0",
-            imputed: "#ff6b4a",
-            gapFill: "rgba(255, 107, 74, 0.08)",
-            gapBorder: "rgba(255, 107, 74, 0.35)",
+            observed: "#a5c7ad",
+            imputed: "#d2ec87",
+            gapFill: "rgba(210, 236, 135, 0.08)",
+            gapBorder: "rgba(210, 236, 135, 0.35)",
             cursor: "rgba(243, 245, 248, 0.45)",
             dotBg: "#10131a",
           }
         : {
             grid: "rgba(11, 13, 18, 0.06)",
-            observed: "#085d78",
-            imputed: "#c23018",
-            gapFill: "rgba(194, 48, 24, 0.06)",
-            gapBorder: "rgba(194, 48, 24, 0.32)",
+            observed: "#245b42",
+            imputed: "#795226",
+            gapFill: "rgba(121, 82, 38, 0.06)",
+            gapBorder: "rgba(121, 82, 38, 0.32)",
             cursor: "rgba(11, 13, 18, 0.35)",
             dotBg: "#ffffff",
           };
@@ -67,7 +69,10 @@ export default function SignalTelemetryCanvas({ className = "" }) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = canvas.clientWidth || 520;
       const height = canvas.clientHeight || 150;
-      if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+      if (
+        canvas.width !== Math.floor(width * dpr) ||
+        canvas.height !== Math.floor(height * dpr)
+      ) {
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
       }
@@ -171,8 +176,7 @@ export default function SignalTelemetryCanvas({ className = "" }) {
         const u = px / width;
         const inGap = u > gapStart && u < gapEnd;
         const py =
-          midY -
-          (inGap ? smoothImputedAt(u, phase) : signalAt(u, phase)) * amp;
+          midY - (inGap ? smoothImputedAt(u, phase) : signalAt(u, phase)) * amp;
 
         ctx.strokeStyle = colors.cursor;
         ctx.lineWidth = 1;
@@ -231,11 +235,19 @@ export default function SignalTelemetryCanvas({ className = "" }) {
     });
 
     window.addEventListener("resize", drawFrame);
+    function handleMotionChange() {
+      reducedMotion = preference.matches;
+      window.cancelAnimationFrame(rafId);
+      drawFrame();
+      handleVisibility();
+    }
+    preference.addEventListener("change", handleMotionChange);
     document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", drawFrame);
+      preference.removeEventListener("change", handleMotionChange);
       document.removeEventListener("visibilitychange", handleVisibility);
       observer?.disconnect();
       themeObserver.disconnect();
@@ -257,7 +269,7 @@ export default function SignalTelemetryCanvas({ className = "" }) {
 
   function onPointerLeave() {
     pointerXRef.current = null;
-    setReadout({ mode: "LIVE RECONSTRUCTION", gap: "t=[0.38..0.64]" });
+    setReadout({ mode: "Illustrative reconstruction", gap: "t=[0.38..0.64]" });
   }
 
   return (
@@ -268,7 +280,7 @@ export default function SignalTelemetryCanvas({ className = "" }) {
             aria-hidden="true"
             className="inline-block h-2 w-2 rounded-full bg-[var(--accent-cyan)]"
           />
-          <span>SIGNAL // {readout.mode}</span>
+          <span>{readout.mode}</span>
         </span>
         <span className="text-[var(--accent-signal)]">MASK {readout.gap}</span>
       </div>
@@ -292,7 +304,7 @@ export default function SignalTelemetryCanvas({ className = "" }) {
             Imputed dropout window
           </span>
         </span>
-        <span>Hover to inspect</span>
+        <span>Simulated signal</span>
       </div>
     </div>
   );

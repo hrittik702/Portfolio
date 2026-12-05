@@ -8,11 +8,10 @@ export default function ImputationPipeline({ stages }) {
     <div className="surface-panel rounded-xl p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
         <div>
-          <p className="eyebrow text-[var(--accent-cyan)]">
-            EXPERIMENTAL PIPELINE // INTERACTIVE STAGES
-          </p>
+          <p className="eyebrow text-[var(--accent-cyan)]">Method</p>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Inspect each stage of the time-series missing-data reconstruction workflow.
+            Inspect each stage of the time-series missing-data reconstruction
+            workflow.
           </p>
         </div>
         <span className="font-mono-tech text-xs text-[var(--text-muted)]">
@@ -25,7 +24,7 @@ export default function ImputationPipeline({ stages }) {
         aria-label="Imputation pipeline stages"
         className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
       >
-        {stages.map((stage) => {
+        {stages.map((stage, index) => {
           const selected = stage.id === activeStage.id;
           return (
             <button
@@ -34,7 +33,20 @@ export default function ImputationPipeline({ stages }) {
               role="tab"
               id={`tab-${stage.id}`}
               aria-selected={selected}
-              aria-controls={`panel-${stage.id}`}
+              aria-controls="pipeline-panel"
+              tabIndex={selected ? 0 : -1}
+              onKeyDown={(event) => {
+                const next = {
+                  ArrowRight: (index + 1) % stages.length,
+                  ArrowLeft: (index + stages.length - 1) % stages.length,
+                  Home: 0,
+                  End: stages.length - 1,
+                }[event.key];
+                if (next === undefined) return;
+                event.preventDefault();
+                setActiveId(stages[next].id);
+                document.getElementById("tab-" + stages[next].id)?.focus();
+              }}
               onClick={() => setActiveId(stage.id)}
               className={`flex flex-col items-start rounded-lg border p-4 text-left transition-colors ${
                 selected
@@ -58,7 +70,7 @@ export default function ImputationPipeline({ stages }) {
 
       <div
         role="tabpanel"
-        id={`panel-${activeStage.id}`}
+        id="pipeline-panel"
         aria-labelledby={`tab-${activeStage.id}`}
         className="mt-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5"
       >

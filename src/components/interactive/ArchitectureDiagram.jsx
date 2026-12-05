@@ -55,7 +55,12 @@ export default function ArchitectureDiagram({ architecture, projectName }) {
       </div>
 
       {/* Visual SVG schematic */}
-      <div className="mt-5 overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3">
+      <div
+        role="region"
+        aria-label="Scrollable architecture diagram"
+        tabIndex={0}
+        className="mt-5 overflow-x-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3"
+      >
         <svg
           viewBox="0 0 740 205"
           role="img"
@@ -115,14 +120,14 @@ export default function ArchitectureDiagram({ architecture, projectName }) {
                   d={pathD}
                   fill="none"
                   stroke={
-                    highlighted ? "var(--accent-signal)" : "var(--border-strong)"
+                    highlighted
+                      ? "var(--accent-signal)"
+                      : "var(--border-strong)"
                   }
                   strokeWidth={highlighted ? "2.2" : "1.4"}
                   strokeDasharray={highlighted ? undefined : "4 3"}
                   markerEnd={
-                    highlighted
-                      ? "url(#arch-arrow-active)"
-                      : "url(#arch-arrow)"
+                    highlighted ? "url(#arch-arrow-active)" : "url(#arch-arrow)"
                   }
                 />
                 <text
@@ -157,9 +162,7 @@ export default function ArchitectureDiagram({ architecture, projectName }) {
                   rx="8"
                   fill="var(--bg-surface)"
                   stroke={
-                    isSelected
-                      ? "var(--accent-signal)"
-                      : "var(--border-strong)"
+                    isSelected ? "var(--accent-signal)" : "var(--border-strong)"
                   }
                   strokeWidth={isSelected ? "2.2" : "1.2"}
                 />

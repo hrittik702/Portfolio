@@ -1,20 +1,7 @@
 import { StrictMode, createElement } from "react";
 import { renderToString } from "react-dom/server";
 import App from "./App.jsx";
-import { preloadRouteModule, resolvedPages } from "./routes/lazyPages.js";
 import { getRouteSeo } from "./routes/seo.js";
-
-export async function initSsrPages() {
-  await Promise.all([
-    preloadRouteModule("/projects"),
-    preloadRouteModule("/projects/connect-karo"),
-    preloadRouteModule("/research"),
-    preloadRouteModule("/research/air-pollution-timeseries-imputation"),
-    preloadRouteModule("/about"),
-    preloadRouteModule("/resume"),
-    preloadRouteModule("/404"),
-  ]);
-}
 
 function escapeAttr(value) {
   return String(value)
@@ -24,14 +11,10 @@ function escapeAttr(value) {
     .replace(/>/g, "&gt;");
 }
 
-export function render(url) {
+export function render(url = "/") {
   const seo = getRouteSeo(url);
   const rawHtml = renderToString(
-    createElement(
-      StrictMode,
-      null,
-      createElement(App, { ssrPath: url, ssrPages: resolvedPages }),
-    ),
+    createElement(StrictMode, null, createElement(App, { ssrPath: url })),
   );
 
   const preloadMatches = rawHtml.match(/<link rel="preload"[^>]*\/>/g) || [];
