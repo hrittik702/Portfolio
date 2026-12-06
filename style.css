@@ -145,12 +145,11 @@ section:focus,header:focus{outline:none}
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid #ffffff55;
-  border-radius: 50%;
-  background: #141414;
   color: #e9e6df;
+  transition: color .18s ease;
 }
-.hero-socials a:is(:hover, :focus-visible) { color: var(--orange); border-color: currentColor; }
+.hero-socials svg { filter: drop-shadow(0 1px 3px rgb(0 0 0 / 65%)); }
+.hero-socials a:is(:hover, :focus-visible) { color: var(--orange); }
 .menu-toggle{height:48px;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;color:#fff;font:14px/1 var(--utility);padding:0 5px}
 .mark{height:13px;display:flex;align-items:center;gap:3px}
 .mark i{width:3px;height:var(--h);background:currentColor;transition:height .28s var(--out)}
