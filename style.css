@@ -129,7 +129,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 }
 :root {
   --orange: #ff630f;
-  --about-aura-radius: 38px;
   --display: MonaSemi, 'Arial Narrow', Arial, sans-serif;
   --utility: 'PP Neue Montreal', Arial, sans-serif;
   --ease: cubic-bezier(0.44, 0, 0.56, 1);
@@ -574,6 +573,7 @@ body.modal-open {
   container-type: inline-size;
 }
 .about {
+  --about-aura-radius: clamp(82px, 9.5vw, 138px);
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -598,6 +598,7 @@ body.modal-open {
 }
 .statement .line {
   display: block;
+  width: fit-content;
 }
 .about.waiting .line {
   transform: translateY(108%);
@@ -644,21 +645,48 @@ body.modal-open {
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   @supports (background-clip: text) or (-webkit-background-clip: text) {
-    .about.aura-active :is(.statement, .about-meta > p) {
+    .statement .about-word {
+      display: inline-block;
+    }
+    .statement .about-word > span {
+      position: relative;
+      pointer-events: none;
+      left: 0;
+      top: 0;
+      transition: left 140ms ease-out, top 140ms ease-out;
+    }
+    .statement .magnetic > span {
+      left: var(--pull-x);
+      top: var(--pull-y);
+      animation: word-tremble 280ms ease-out;
+    }
+    @keyframes word-tremble {
+      0% { left: 0; top: 0; }
+      30% { left: calc(var(--pull-x) + 3px); top: calc(var(--pull-y) - 2px); }
+      60% { left: calc(var(--pull-x) - 2px); top: calc(var(--pull-y) + 1px); }
+      100% { left: var(--pull-x); top: var(--pull-y); }
+    }
+    .statement.aura-active {
+      background-color: currentColor;
       background-image: radial-gradient(
         circle var(--about-aura-radius) at var(--aura-x) var(--aura-y),
-        var(--orange) 0 calc(100% - 1px),
+        var(--orange) 0 44%,
         currentColor 100%
       );
+      background-repeat: no-repeat;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: aura-tremble 720ms ease-in-out infinite;
     }
-    .cursor.about-aura {
-      width: calc(2 * var(--about-aura-radius));
-      height: calc(2 * var(--about-aura-radius));
-      background: transparent;
-      border-color: rgb(255 99 15 / 65%);
+    @keyframes aura-tremble {
+      0%, 60%, 100% { background-position: 0 0; }
+      15% { background-position: 3px -1px; }
+      30% { background-position: -2px 2px; }
+      45% { background-position: 1px -1px; }
+    }
+    .cursor.over-about {
+      visibility: hidden;
     }
   }
 }

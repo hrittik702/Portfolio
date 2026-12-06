@@ -596,6 +596,12 @@ function initializePortfolio() {
   function setupAbout() {
     const about = document.getElementById('about');
     const statement = about.querySelector('.statement');
+    // Keep each word's hit area still while its letters move toward the pointer.
+    for (const word of statement.querySelectorAll('.about-word')) {
+      const letters = document.createElement('span');
+      letters.textContent = word.textContent;
+      word.replaceChildren(letters);
+    }
     if ('IntersectionObserver' in window && !reducedMotion.matches) {
       about.classList.add('waiting');
       const originalLines = [...statement.childNodes].map((node) => node.cloneNode(true));
@@ -657,28 +663,42 @@ function initializePortfolio() {
 
   function setupCursor() {
     const cursor = document.querySelector('.cursor');
-    const about = document.getElementById('about');
-    const copy = about.querySelectorAll('.statement, .about-meta > p');
+    const statement = document.querySelector('#about .statement');
     const canTrack = () =>
       finePointer.matches &&
       !reducedMotion.matches &&
       !document.hidden &&
       !document.body.classList.contains('modal-open');
+    let activeWord = null;
+    function setActiveWord(word) {
+      if (word === activeWord) return;
+      activeWord?.classList.remove('magnetic');
+      activeWord = word;
+      activeWord?.classList.add('magnetic');
+    }
     let cursorFrame = 0,
       cx,
       cy;
     function render() {
       cursorFrame = 0;
-      const overAbout = about.contains(document.elementFromPoint(cx, cy));
-      if (overAbout) {
-        const bounds = Array.from(copy, node => node.getBoundingClientRect());
-        copy.forEach((node, index) => {
-          node.style.setProperty('--aura-x', (cx - bounds[index].left) + 'px');
-          node.style.setProperty('--aura-y', (cy - bounds[index].top) + 'px');
-        });
+      const target = document.elementFromPoint(cx, cy);
+      const overText = Boolean(target?.closest('#about .statement .line'));
+      const word = overText ? target.closest('.about-word') : null;
+      if (word) {
+        const rect = word.getBoundingClientRect();
+        const pullX = ((cx - rect.left) / rect.width - 0.5) * 10;
+        const pullY = ((cy - rect.top) / rect.height - 0.5) * 6;
+        word.style.setProperty('--pull-x', pullX.toFixed(2) + 'px');
+        word.style.setProperty('--pull-y', pullY.toFixed(2) + 'px');
       }
-      about.classList.toggle('aura-active', overAbout);
-      cursor.classList.toggle('about-aura', overAbout);
+      setActiveWord(word);
+      if (overText) {
+        const bounds = statement.getBoundingClientRect();
+        statement.style.setProperty('--aura-x', (cx - bounds.left) + 'px');
+        statement.style.setProperty('--aura-y', (cy - bounds.top) + 'px');
+      }
+      statement.classList.toggle('aura-active', overText);
+      cursor.classList.toggle('over-about', Boolean(target?.closest('#about')));
       cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%)';
       cursor.classList.add('show');
     }
@@ -691,8 +711,9 @@ function initializePortfolio() {
       cancelAnimationFrame(cursorFrame);
       cursorFrame = 0;
       cx = cy = undefined;
-      about.classList.remove('aura-active');
-      cursor.classList.remove('show', 'about-aura');
+      setActiveWord(null);
+      statement.classList.remove('aura-active');
+      cursor.classList.remove('show', 'over-about');
     }
     document.addEventListener('pointermove', event => {
       if (!canTrack() || event.pointerType === 'touch') {
