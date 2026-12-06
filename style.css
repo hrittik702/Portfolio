@@ -129,6 +129,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 }
 :root {
   --orange: #ff630f;
+  --about-aura-radius: 38px;
   --display: MonaSemi, 'Arial Narrow', Arial, sans-serif;
   --utility: 'PP Neue Montreal', Arial, sans-serif;
   --ease: cubic-bezier(0.44, 0, 0.56, 1);
@@ -641,24 +642,23 @@ body.modal-open {
   padding: 10px 14px;
   font: 14px/1.15 var(--utility);
 }
-@media (any-hover: hover) {
-  .about-word:hover {
-    color: var(--orange);
-  }
-}
-@media (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   @supports (background-clip: text) or (-webkit-background-clip: text) {
-    .about-word,
-    .about-word:hover {
-      color: inherit;
-      background: linear-gradient(var(--orange), var(--orange)) left center / 0% 100% no-repeat currentColor;
+    .about.aura-active :is(.statement, .about-meta > p) {
+      background-image: radial-gradient(
+        circle var(--about-aura-radius) at var(--aura-x) var(--aura-y),
+        var(--orange) 0 calc(100% - 1px),
+        currentColor 100%
+      );
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      transition: background-size 280ms var(--out);
     }
-    .about-word:hover {
-      background-size: 100% 100%;
+    .cursor.about-aura {
+      width: calc(2 * var(--about-aura-radius));
+      height: calc(2 * var(--about-aura-radius));
+      background: transparent;
+      border-color: rgb(255 99 15 / 65%);
     }
   }
 }

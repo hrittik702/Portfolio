@@ -657,6 +657,8 @@ function initializePortfolio() {
 
   function setupCursor() {
     const cursor = document.querySelector('.cursor');
+    const about = document.getElementById('about');
+    const copy = about.querySelectorAll('.statement, .about-meta > p');
     const canTrack = () =>
       finePointer.matches &&
       !reducedMotion.matches &&
@@ -665,26 +667,45 @@ function initializePortfolio() {
     let cursorFrame = 0,
       cx,
       cy;
+    function render() {
+      cursorFrame = 0;
+      const overAbout = about.contains(document.elementFromPoint(cx, cy));
+      if (overAbout) {
+        const bounds = Array.from(copy, node => node.getBoundingClientRect());
+        copy.forEach((node, index) => {
+          node.style.setProperty('--aura-x', (cx - bounds[index].left) + 'px');
+          node.style.setProperty('--aura-y', (cy - bounds[index].top) + 'px');
+        });
+      }
+      about.classList.toggle('aura-active', overAbout);
+      cursor.classList.toggle('about-aura', overAbout);
+      cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%)';
+      cursor.classList.add('show');
+    }
+
+    function schedule() {
+      if (cx !== undefined && !cursorFrame) cursorFrame = requestAnimationFrame(render);
+    }
+
     function hide() {
       cancelAnimationFrame(cursorFrame);
       cursorFrame = 0;
-      cursor.classList.remove('show');
+      cx = cy = undefined;
+      about.classList.remove('aura-active');
+      cursor.classList.remove('show', 'about-aura');
     }
-    document.addEventListener(
-      'pointermove',
-      (e) => {
-        if (!canTrack() || e.pointerType === 'touch') return;
-        cx = e.clientX - 10;
-        cy = e.clientY - 10;
-        if (!cursorFrame)
-          cursorFrame = requestAnimationFrame(() => {
-            cursorFrame = 0;
-            cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-            cursor.classList.add('show');
-          });
-      },
-      { passive: true, ...lifecycle }
-    );
+    document.addEventListener('pointermove', event => {
+      if (!canTrack() || event.pointerType === 'touch') {
+        hide();
+        return;
+      }
+      cx = event.clientX;
+      cy = event.clientY;
+      schedule();
+    }, {passive: true, ...lifecycle});
+    for (const event of ['scroll', 'resize']) {
+      window.addEventListener(event, schedule, {passive: true, ...lifecycle});
+    }
     document.documentElement.addEventListener('pointerleave', hide, lifecycle);
     for (const event of ['visibilitychange', 'modalchange', 'pointercancel'])
       document.addEventListener(event, hide, lifecycle);
