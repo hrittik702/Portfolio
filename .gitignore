@@ -1,3 +1,4 @@
-.vercel
-spotify.png
-misc.txt
+.vercel/
+# Original portraits stay local. The website serves hrittik-hero.webp.
+/hrittik.png
+/hrittik-portrait.png

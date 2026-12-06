@@ -1,116 +1,285 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1 viewport-fit=cover"
-    />
-    <title>Portfolio | Hrittik Maurya</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Noto+Sans+JP:wght@100..900&family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <!-- Phosphor icons -->
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
-    />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div id="main">
-      <section id="hero">
-        <!-- NavBar -->
-        <nav>
-          <a href="#about-me" class="nav-hover">About Me</a>
-          <a href="#projects" class="nav-hover">Projects</a>
-          <a href="#"><h1 id="glitch-text">FRONT-END</h1></a>
-          <a href="#education" class="nav-hover">Education</a>
-          <a href="#misc" class="nav-hover">Contact Me</a>
-          <div class="hamberger">
-            <svg viewBox="0 0 30 30" width="30" height="30">
-              <path
-                id="hamburger-path"
-                d="M 3 5 Q 15 5 27 5 M 3 15 Q 15 15 27 15 M 3 25 Q 15 25 27 25"
-                stroke="white"
-                stroke-width="2"
-                fill="none"
-              />
-            </svg>
-          </div>
-        </nav>
-        <!-- Landing Page -->
-        <div class="hero-main">
-          <h1 class="hero-head">Hey There, I'm <span>Hrittik</span></h1>
-          <div class="links">
-            <a href="https://github.com/hrittik702"
-              ><i class="bi bi-github"></i
-            ></a>
-            <a href="https://www.linkedin.com/in/hrittik-maurya/"
-              ><i class="bi bi-linkedin"></i
-            ></a>
-            <a href="https://leetcode.com/u/hrittik_india/" id="leetcode"
-              ><img src="./Assets/leetcode-brands-solid-full.svg" alt=""
-            /></a>
-          </div>
-          <p class="tagline">
-            Learning is never done without error <span>!</span>
-          </p>
-        </div>
-      </section>
-      <section id="about-me">
-        <h1 class="title">Who I Am?</h1>
-        <div class="info">
-          <div class="info-left">
-            <!-- <img src="hero-image.png" alt="" height="200rem" /> -->
-          </div>
-          <div class="info-right"></div>
-        </div>
-      </section>
-      <section id="projects">
-        <h1>Projects</h1>
-        <div id="project-container"></div>
-      </section>
-      <section id="education">
-        <h1>Education</h1>
-      </section>
-      <section id="misc">
-        <div class="misc"></div>
-        <footer>
-          <form action="" class="email">
-            <label for="email">Reach Us</label>
-            <div class="einput">
-              <input type="email" placeholder="Enter your email" />
-              <button><i class="ph-fill ph-arrow-right"></i></button>
-            </div>
-          </form>
-        </footer>
-      </section>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Hrittik Maurya — full-stack developer and Information Technology student. Explore web projects, source code and contact details.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23ff630f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' letter-spacing='-2'%3EHM%3C/text%3E%3C/svg%3E">
+<title>Hrittik Maurya — Full-Stack Developer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/lenis.min.js"></script>
+<script src="script.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#work">Skip to selected work</a>
+<header id="top" class="hero" tabindex="-1">
+  <div class="hero-art" aria-hidden="true">
+    <div class="portrait-scroll"><div class="portrait-zoom">
+      <div class="portrait-static"></div><canvas class="portrait-canvas"></canvas>
+    </div></div>
+    <div class="fallback-glow"></div>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="nav-layer">
+    <div class="nav-scrim" hidden></div>
+    <div class="nav-line">
+      <div class="clock"><small id="clock-offset"></small><time id="clock-time"></time></div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel">
+        <span class="mark" aria-hidden="true"><i data-h="3px"></i><i data-h="7px"></i><i data-h="12px"></i><i data-h="4px"></i><i data-h="8px"></i><i data-h="6px"></i><i data-h="3px"></i></span><span>MENU</span>
+      </button>
+      <a class="pill talk" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-    <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
-    <script src="projects.js"></script>
-    <script src="script.js"></script>
-  </body>
+    <nav data-lenis-prevent id="menu-panel" class="menu-panel" aria-label="Portfolio" hidden>
+      <div class="menu-list"><a aria-label="About" href="#about"><span aria-hidden="true" data-layout="display-flex"><span class="roll-window"><span class="roll-stack" data-i="0"><i>A</i><i>A</i></span></span><span class="roll-window"><span class="roll-stack" data-i="1"><i>b</i><i>b</i></span></span><span class="roll-window"><span class="roll-stack" data-i="2"><i>o</i><i>o</i></span></span><span class="roll-window"><span class="roll-stack" data-i="3"><i>u</i><i>u</i></span></span><span class="roll-window"><span class="roll-stack" data-i="4"><i>t</i><i>t</i></span></span></span></a>
+<a aria-label="Work" href="#work"><span aria-hidden="true" data-layout="display-flex"><span class="roll-window"><span class="roll-stack" data-i="0"><i>W</i><i>W</i></span></span><span class="roll-window"><span class="roll-stack" data-i="1"><i>o</i><i>o</i></span></span><span class="roll-window"><span class="roll-stack" data-i="2"><i>r</i><i>r</i></span></span><span class="roll-window"><span class="roll-stack" data-i="3"><i>k</i><i>k</i></span></span></span></a>
+<a aria-label="Contact" href="#contact"><span aria-hidden="true" data-layout="display-flex"><span class="roll-window"><span class="roll-stack" data-i="0"><i>C</i><i>C</i></span></span><span class="roll-window"><span class="roll-stack" data-i="1"><i>o</i><i>o</i></span></span><span class="roll-window"><span class="roll-stack" data-i="2"><i>n</i><i>n</i></span></span><span class="roll-window"><span class="roll-stack" data-i="3"><i>t</i><i>t</i></span></span><span class="roll-window"><span class="roll-stack" data-i="4"><i>a</i><i>a</i></span></span><span class="roll-window"><span class="roll-stack" data-i="5"><i>c</i><i>c</i></span></span><span class="roll-window"><span class="roll-stack" data-i="6"><i>t</i><i>t</i></span></span></span></a></div>
+    </nav>
+  </div>
+  <noscript><nav class="nojs-nav" aria-label="Portfolio"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></nav></noscript>
+  <div class="hero-content">
+    <h1 class="identity" aria-label="Hrittik Maurya">
+      <span class="monogram" aria-hidden="true">HM</span>
+      <span class="wordmark" aria-hidden="true"><span class="name given">Hrittik</span> <span class="name surname">Maurya</span></span>
+    </h1>
+    <div class="subtitle"><span id="role-label">Full-Stack Developer</span></div>
+    <a class="down" href="#about" aria-label="Scroll down to About Me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
+  </div>
+  <div class="hero-foot">
+    <div class="practice"><p><span aria-hidden="true">• </span><span id="practice-label">React, Node.js, MySQL and MongoDB.</span></p><p><span aria-hidden="true">• </span>Open to full-stack developer roles.</p></div>
+    <div class="explore-wrap"><a class="pill explore" href="#work">Explore work <span aria-hidden="true">↘</span></a></div>
+  </div>
+</header>
+<main>
+  <section class="about" id="about" tabindex="-1" aria-labelledby="about-heading">
+    <h2 class="section-label" id="about-heading">About me</h2>
+    <p class="statement"><span class="group"><span class="line" data-i="0">I build web apps for librarians,</span></span>
+<span class="group"><span class="line" data-i="1">property owners and students,</span></span>
+<span class="group"><span class="line" data-i="2">from the interface to the database.</span></span></p>
+    <div class="about-meta">
+      <p>I study Information Technology at Rajkiya Engineering College, Ambedkar Nagar, and expect to graduate in 2028.</p>
+      <div class="disciplines"><p>CORE STACK</p><div class="tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div></div>
+    </div>
+  </section>
+
+    <section hidden id="featured" class="featured-project" tabindex="-1" aria-labelledby="featured-label">
+      <h2 id="featured-label" class="featured-title"></h2>
+      <div class="feature-band" aria-hidden="true"></div>
+      <a class="feature-cover" data-feature-opener>
+        <img alt="" loading="lazy">
+        <span class="cover-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="feature-caption">
+        <p class="caption-title"></p>
+        <p class="caption-role"></p>
+        <a class="work-pill" data-feature-opener>Project details <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="work" class="work-section" tabindex="-1" aria-labelledby="work-label">
+      <div class="work-heading"><h2 id="work-label">Projects</h2></div>
+      <div class="work-index">
+        <div class="project-grid project-column-labels" aria-hidden="true"><span>#</span><span>Project</span><span>Discipline</span><span>Year</span></div>
+        <template id="project-row-template">
+          <a class="project-row project-grid" aria-haspopup="dialog">
+            <span class="project-index"></span><span class="project-name"></span>
+            <span class="project-discipline"></span><span class="project-year"></span>
+            <span class="project-arrow" aria-hidden="true">↗</span><img class="project-preview" alt="" hidden>
+          </a>
+        </template>
+        <div class="project-list"></div>
+        <!-- Edit projects here. The first entry is featured. Keep existing IDs for shared links. -->
+        <div class="project-records">
+          <article id="study-shelfwise" class="project-record" data-cover="shelfwise.webp" data-cover-alt="ShelfWise’s open-book logo" data-caption="Library management system">
+            <h3>ShelfWise</h3>
+            <p class="case-kicker"><span class="discipline">Full-stack</span> · <time>2026</time></p>
+            <p class="case-summary">ShelfWise helps library staff track books, members, loans and fines. I designed the MySQL schema that connects those records and built the Express routes and session-based sign-in.</p>
+            <figure>
+              <img class="case-artwork" src="shelfwise-return.webp" width="1028" height="767" loading="lazy" alt="ShelfWise check-in screen for a copy of The Time Machine returned two days late, with a ₹4 fine.">
+              <figcaption>In this sample loan, confirming the return sets the return date, adds one copy back to inventory and records the ₹4 overdue fine.</figcaption>
+            </figure>
+            <dl class="case-facts">
+              <div><dt>Focus</dt><dd>Database design and application development</dd></div>
+              <div><dt>Stack</dt><dd class="stack">Node.js, Express, MySQL, EJS</dd></div>
+            </dl>
+            <p class="case-links">
+              <a class="work-pill" href="https://github.com/hrittik702/shelfwise-lms">Source code <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+          <article id="study-stayly" class="project-record">
+            <h3>Stayly</h3>
+            <p class="case-kicker"><span class="discipline">Full-stack</span> · <time>2026</time></p>
+            <p class="case-summary">A rental platform where people can list properties and leave reviews. I modeled listings and reviews in MongoDB, used Passport.js for sign-in, and rendered the pages on the server with EJS.</p>
+            <dl class="case-facts">
+              <div><dt>Focus</dt><dd>Listings, reviews and authentication</dd></div>
+              <div><dt>Stack</dt><dd class="stack">Node.js, Express, MongoDB, Mongoose, EJS, Passport.js</dd></div>
+            </dl>
+            <p class="case-links">
+              <a class="work-pill" href="https://github.com/hrittik702/Stayly">Source code <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+          <article id="study-connect-karo" class="project-record">
+            <h3>Connect Karo</h3>
+            <p class="case-kicker"><span class="discipline">Full-stack</span> · <time>2026</time></p>
+            <p class="case-summary">A college networking platform where students can find alumni, seek mentorship and read notices from their institution.</p>
+            <dl class="case-facts">
+              <div><dt>Focus</dt><dd>Role-based dashboards and authentication</dd></div>
+              <div><dt>Stack</dt><dd class="stack">React, Vite, Tailwind CSS, Firebase</dd></div>
+            </dl>
+            <p class="case-links">
+              <a class="work-pill" href="https://connect-karo-xi.vercel.app/">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="work-pill" href="https://github.com/hrittik702/Connect-Karo">Source code <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+          <article id="study-drishti-ai" class="project-record">
+            <h3>Drishti AI</h3>
+            <p class="case-kicker"><span class="discipline">Web integration</span> · <time>2026</time></p>
+            <p class="case-summary">I contributed to a video analysis tool that connects a React monitoring dashboard to a FastAPI backend. My work focused on the API calls that carry video analysis and object-tracking results into the dashboard.</p>
+            <dl class="case-facts">
+              <div><dt>Focus</dt><dd>Dashboard and API integration</dd></div>
+              <div><dt>Stack</dt><dd class="stack">React, Vite, Python, FastAPI, Docker</dd></div>
+            </dl>
+            <p class="case-links">
+              <a class="work-pill" href="https://github.com/hrittik702/drishti-ai">Source code <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+          <article id="study-google-antigravity" class="project-record" data-cover="antigravity.webp" data-cover-alt="Screenshot of Hrittik’s Google Antigravity recreation">
+            <h3>Google Antigravity</h3>
+            <p class="case-kicker"><span class="discipline">Frontend</span> · <time>2026</time></p>
+            <p class="case-summary">A recreation of the Google Antigravity product page, built in HTML and CSS.</p>
+            <img class="case-artwork" src="antigravity.webp" alt="Screenshot of Hrittik’s Google Antigravity recreation" loading="lazy" width="1100" height="656">
+            <dl class="case-facts">
+              <div><dt>Focus</dt><dd>Frontend development</dd></div>
+              <div><dt>Stack</dt><dd class="stack">HTML, CSS</dd></div>
+            </dl>
+            <p class="case-links">
+              <a class="work-pill" href="https://google-antigravity-psi.vercel.app/">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="work-pill" href="https://github.com/hrittik702/Clone-Google-Antigravity">Source code <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+          <article id="study-spotify-clone" class="project-record">
+            <h3>Spotify Clone</h3>
+            <p class="case-kicker"><span class="discipline">Frontend</span> · <time>2026</time></p>
+            <p class="case-summary">A browser-based recreation of Spotify’s music interface. This project explores how a music library, navigation and playback controls fit together on one screen.</p>
+            <dl class="case-facts">
+              <div><dt>Focus</dt><dd>Frontend development</dd></div>
+              <div><dt>Stack</dt><dd class="stack">HTML, CSS</dd></div>
+            </dl>
+            <p class="case-links">
+              <a class="work-pill" href="https://spotify-hrittik.vercel.app">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="work-pill" href="https://github.com/hrittik702/Spotify-Clone">Source code <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+          <article id="study-portfolio" class="project-record">
+            <h3>Personal Portfolio</h3>
+            <p class="case-kicker"><span class="discipline">Web development</span> · <time>2026</time></p>
+            <p class="case-summary">My personal developer portfolio brings together my projects, technical interests and contact details.</p>
+            <dl class="case-facts">
+              <div><dt>Focus</dt><dd>Design and development</dd></div>
+              <div><dt>Stack</dt><dd class="stack">HTML, CSS, JavaScript</dd></div>
+            </dl>
+            <p class="case-links">
+              <a class="work-pill" href="https://portfolio-hrittik.vercel.app">Live demo <span aria-hidden="true">↗</span></a>
+            </p>
+          </article>
+        </div>
+      </div>
+      <div class="work-cta"><p>HIRING A FULL-STACK DEVELOPER?</p><a class="work-pill" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section id="services" class="services-section" tabindex="-1" aria-labelledby="services-title">
+      <div class="services-heading">
+        <h2 id="services-title"><span>MY DEVELOPMENT</span><span>TOOLKIT.</span></h2>
+      </div>
+      <div class="service-table">
+        <div class="service-grid service-column-labels" aria-hidden="true"><span>#</span><span>Area</span><span>Tools I use</span></div>
+        <div class="service-list">
+          <div class="service-item">
+            <div class="service-grid">
+              <span class="service-index">01</span><h3>Frontend</h3>
+              <p class="service-scope">React, Vite, Tailwind CSS</p>
+              <button class="service-toggle" type="button" aria-expanded="false" aria-controls="scope-01" aria-label="Explore Frontend">Explore <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="service-description" id="scope-01" hidden>
+              <p>I built separate dashboards for students, alumni and administrators in Connect Karo. They share a React interface, with different screens and actions for each role.</p>
+              <a href="https://github.com/hrittik702/Connect-Karo">Connect Karo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-grid">
+              <span class="service-index">02</span><h3>Backend</h3>
+              <p class="service-scope">Node.js, Express, EJS</p>
+              <button class="service-toggle" type="button" aria-expanded="false" aria-controls="scope-02" aria-label="Explore Backend">Explore <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="service-description" id="scope-02" hidden>
+              <p>Stayly renders rental listings and reviews on the server. I use Express routes to handle requests and EJS templates to turn the results into pages.</p>
+              <a href="https://github.com/hrittik702/Stayly">Stayly <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-grid">
+              <span class="service-index">03</span><h3>Databases</h3>
+              <p class="service-scope">MySQL, MongoDB</p>
+              <button class="service-toggle" type="button" aria-expanded="false" aria-controls="scope-03" aria-label="Explore Databases">Explore <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="service-description" id="scope-03" hidden>
+              <p>In ShelfWise, a loan connects a member to a book. I use SQL joins to bring those records together. In Stayly, I use Mongoose to model rental listings and reviews as MongoDB documents.</p>
+              <a href="https://github.com/hrittik702/shelfwise-lms/blob/HEAD/schema.sql">ShelfWise database schema <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-grid">
+              <span class="service-index">04</span><h3>Development workflow</h3>
+              <p class="service-scope">Pop!_OS (Linux), Git, Docker</p>
+              <button class="service-toggle" type="button" aria-expanded="false" aria-controls="scope-04" aria-label="Explore Development workflow">Explore <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="service-description" id="scope-04" hidden>
+              <p>I develop on a Pop!_OS desktop, track changes with Git and share my code on GitHub. On Drishti AI, I worked with a containerized backend that serves video analysis results to a React dashboard.</p>
+              <a href="https://github.com/hrittik702/drishti-ai/blob/HEAD/Dockerfile">Drishti AI Dockerfile <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="service-item">
+            <div class="service-grid">
+              <span class="service-index">05</span><h3>Algorithms</h3>
+              <p class="service-scope">C++</p>
+              <button class="service-toggle" type="button" aria-expanded="false" aria-controls="scope-05" aria-label="Explore Algorithms">Explore <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="service-description" id="scope-05" hidden>
+              <p>I practise with small problems like merging sorted arrays and counting ways to climb stairs. I keep the solutions on GitHub so I can revisit the approach.</p>
+              <a href="https://github.com/hrittik702/LeetCode-DSA">C++ solutions <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <dialog data-lenis-prevent id="project-dialog" class="case-dialog" aria-labelledby="case-title">
+      <div class="case-toolbar"><button type="button" class="case-close" aria-label="Close project details">Close <span aria-hidden="true">×</span></button></div>
+      <article class="case-content">
+        <h2 id="case-title"></h2>
+        <div class="case-body"></div>
+      </article>
+    </dialog>
+    <span class="large-project-cursor" aria-hidden="true">View<br>project</span>
+
+  <section class="contact" id="contact" tabindex="-1" aria-labelledby="contact-heading">
+    <h2 class="contact-title" id="contact-heading" aria-label="Get in touch">GET IN<span>TOUCH.</span></h2>
+    <div class="contact-columns">
+      <div><p class="invite">I’m applying for full-stack development roles. If you’re hiring, I’d love to hear about your team and what I could help build.</p></div>
+      <div class="contact-detail"><p id="contact-method"><a class="email-text" href="mailto:mmhrittik@gmail.com">mmhrittik@gmail.com</a><br><a href="https://github.com/hrittik702">GitHub</a> · <a href="https://www.linkedin.com/in/hrittik-maurya/">LinkedIn</a></p><p id="contact-status" role="status" aria-live="polite"></p></div>
+    </div>
+    <div class="resume-actions">
+      <details class="resume-preview">
+        <summary>Preview résumé</summary>
+        <div class="resume-viewer">
+          <iframe title="Hrittik Maurya’s résumé" loading="lazy" data-lenis-prevent src="https://drive.google.com/file/d/1zC9g1rOHJ9CeGOdbeUlfCuAEXpFEQ8Df/preview"></iframe>
+          <a href="https://drive.google.com/file/d/1zC9g1rOHJ9CeGOdbeUlfCuAEXpFEQ8Df/view">Open in Google Drive ↗</a>
+        </div>
+      </details>
+      <a class="resume-download" href="https://drive.google.com/uc?export=download&amp;id=1zC9g1rOHJ9CeGOdbeUlfCuAEXpFEQ8Df">Download résumé (PDF)</a>
+    </div>
+    <footer class="contact-foot"><div class="foot-line"><span>© <span id="copyright-year">2026</span> <span id="copyright-name">Hrittik Maurya</span></span><a class="back" href="#top">Back to top&nbsp;<span aria-hidden="true">↑</span></a></div></footer>
+  </section>
+</main>
+<div class="statement-art" aria-hidden="true"><img src="hrittik-hero.webp" alt=""></div>
+<div class="cursor" aria-hidden="true"></div>
+</body>
 </html>
