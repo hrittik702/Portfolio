@@ -482,7 +482,7 @@ function initializePortfolio() {
         )
           return;
         const hash = link.getAttribute('href');
-        if (!document.getElementById(hash.slice(1))) return;
+        if (hash.startsWith('#study-') || !document.getElementById(hash.slice(1))) return;
         event.preventDefault();
         if (!panel.hidden) change(false, false);
         goToSection(hash);
@@ -753,6 +753,7 @@ function initializePortfolio() {
       for (const [field, value] of Object.entries({
         index: String(index + 1).padStart(2, '0'),
         name: project.title,
+        contribution: project.record.dataset.contribution || project.discipline,
         discipline: project.discipline,
         year: project.year,
       }))
@@ -983,7 +984,7 @@ function initializePortfolio() {
       }
       dialog.querySelector('.case-body').replaceChildren(kicker, fig);
       activeStudy = { mediaModal: true };
-      opener = document.getElementById('featured');
+      opener = detail.opener || document.getElementById('featured');
       if (!dialog.open) dialog.showModal();
       setModalState(true);
       dialog.scrollTop = 0;
@@ -1032,7 +1033,7 @@ function initializePortfolio() {
     }
 
     window.addEventListener('portfolio:open-media', (e) => showMediaModal(e.detail), lifecycle);
-    projectList.addEventListener('click', visitStudy, lifecycle);
+    document.addEventListener('click', visitStudy, lifecycle);
     window.addEventListener('popstate', syncStudy, lifecycle);
     window.addEventListener('hashchange', syncStudy, lifecycle);
     closeButton.addEventListener('click', closeStudy, lifecycle);

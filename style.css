@@ -2106,3 +2106,11 @@ html.lenis-stopped {
 .resume-viewer a {
   text-decoration: underline;
 }
+
+.explore-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
+.hero-resume { text-decoration: underline; text-underline-offset: 4px; }
+.project-contribution { display: block; margin-top: 4px; font: 400 14px/1.35 var(--utility); }
+.ribbon-media-list { display: none; }
+.ribbon-gl-ready .ribbon-media-list { display: block; padding: 12px 4%; }
+.ribbon-media-list summary { cursor: pointer; }
+.ribbon-media-list button { display: block; padding: 8px 0; color: inherit; background: transparent; border: 0; text-align: left; }

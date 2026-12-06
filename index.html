@@ -173,10 +173,11 @@
             <span aria-hidden="true">• </span
             ><span id="practice-label">React, Node.js, MySQL and MongoDB.</span>
           </p>
-          <p><span aria-hidden="true">• </span>Open to full-stack developer roles.</p>
+          <p><span aria-hidden="true">• </span>Seeking full-stack roles · Expected graduation 2028.</p>
         </div>
         <div class="explore-wrap">
-          <a class="pill explore" href="#work">Explore work <span aria-hidden="true">↘</span></a>
+          <a class="hero-resume" href="https://drive.google.com/file/d/1zC9g1rOHJ9CeGOdbeUlfCuAEXpFEQ8Df/view">Résumé</a>
+          <a class="pill explore" href="#study-shelfwise">ShelfWise case study <span aria-hidden="true">↘</span></a>
         </div>
       </div>
     </header>
@@ -213,37 +214,31 @@
       >
         <div id="track">
           <div class="stage" id="stage">
-            <p class="section-label ribbon-kicker" id="ribbon-kicker" aria-hidden="true">Selected work</p>
+            <p class="section-label ribbon-kicker" id="ribbon-kicker" aria-hidden="true">Portfolio highlights</p>
             <h2 id="featured-label" aria-label="Projects and Certifications">
               <span class="hl" id="l1" aria-hidden="true"><span>PROJECTS &amp;</span></span>
               <span class="hl" id="l2" aria-hidden="true"><span>CERTIFICATIONS</span></span>
             </h2>
-            <div id="cap">Learning is never done without errors.</div>
+            <div id="cap">ShelfWise · Library circulation</div>
             <div class="showcase-header" id="showcase-header" aria-hidden="true">
-              <div class="showcase-title" id="showcase-title">Project <span>ShowCase</span></div>
+              <div class="showcase-title" id="showcase-title">Selected <span>projects &amp; certificates</span></div>
               <div class="showcase-rule" id="showcase-rule"></div>
             </div>
             <canvas id="gl" aria-hidden="true"></canvas>
             <div id="name" aria-hidden="true"></div>
           </div>
         </div>
+        <details class="ribbon-media-list"><summary>Browse showcase media</summary><div></div></details>
         <div class="ribbon-fallback" id="ribbon-fallback">
           <div class="ribbon-fallback-head">
-            <p class="ribbon-fallback-kicker">Selected work</p>
-            <h3>Project ShowCase</h3>
-            <p class="ribbon-fallback-note">Learning is never done without errors.</p>
+            <p class="ribbon-fallback-kicker">Portfolio highlights</p>
+            <h3>Projects &amp; certificates</h3>
+            <p class="ribbon-fallback-note">ShelfWise · Library circulation</p>
           </div>
           <div class="ribbon-fallback-grid">
             <figure class="ribbon-fallback-card">
-              <video
-                src="Assets/linkedin-video-366kbps.mp4"
-                controls
-                muted
-                loop
-                playsinline
-                preload="metadata"
-              ></video>
-              <figcaption>Google Antigravity UI Demo</figcaption>
+              <img src="shelfwise-return.webp" alt="ShelfWise return screen showing a ₹4 overdue fine" loading="lazy" />
+              <figcaption>ShelfWise · Checking in an overdue book</figcaption>
             </figure>
             <figure class="ribbon-fallback-card">
               <img
@@ -251,16 +246,16 @@
                 alt="Certificate from E-Cell IIT Bombay for securing Rank 104 in NEC 2025 Advanced Track"
                 loading="lazy"
               />
-              <figcaption>NEC 2025 Rank 104 · E-Cell IIT Bombay</figcaption>
+              <figcaption>NEC 2025 Advanced Track · Rank 104</figcaption>
             </figure>
             <figure class="ribbon-fallback-card">
               <video
-                src="Assets/output_progressive_83e7dee8-4b9c-4116-901c-25f9d3cf9fa3.mp4"
+                poster="Assets/spotify-preview.webp" src="Assets/output_progressive_83e7dee8-4b9c-4116-901c-25f9d3cf9fa3.mp4"
                 controls
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="none"
               ></video>
               <figcaption>Spotify Web Player Clone</figcaption>
             </figure>
@@ -274,12 +269,12 @@
             </figure>
             <figure class="ribbon-fallback-card">
               <video
-                src="Assets/linkedin-video-436kbps.mp4"
+                poster="Assets/search-preview.webp" src="Assets/linkedin-video-436kbps.mp4"
                 controls
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="none"
               ></video>
               <figcaption>Google Search UI Clone</figcaption>
             </figure>
@@ -294,7 +289,7 @@
           </div>
           <template id="project-row-template">
             <a class="project-row project-grid" aria-haspopup="dialog">
-              <span class="project-index"></span><span class="project-name"></span>
+              <span class="project-index"></span><span><span class="project-name"></span><small class="project-contribution"></small></span>
               <span class="project-discipline"></span><span class="project-year"></span>
               <span class="project-arrow" aria-hidden="true">↗</span
               ><img class="project-preview" alt="" hidden />
@@ -304,7 +299,7 @@
           <!-- Edit projects here. The first entry is featured. Keep existing IDs for shared links. -->
           <div class="project-records">
             <article
-              id="study-shelfwise"
+              id="study-shelfwise" data-contribution="SQL-backed loans, returns and fines"
               class="project-record"
               data-cover="shelfwise.webp"
               data-cover-alt="ShelfWise’s open-book logo"
@@ -330,7 +325,7 @@
                 />
                 <figcaption>
                   In this sample loan, confirming the return sets the return date, adds one copy
-                  back to inventory and records the ₹4 overdue fine.
+                  back to inventory and records the ₹4 overdue fine. If the same return is submitted twice, the transaction locks the loan and checks its return date before updating inventory.
                 </figcaption>
               </figure>
               <dl class="case-facts">
@@ -344,12 +339,13 @@
                 </div>
               </dl>
               <p class="case-links">
+                <a class="work-pill" href="https://github.com/hrittik702/shelfwise-lms/blob/HEAD/routes/circulation.js#L280-L325">Inspect the return transaction ↗</a>
                 <a class="work-pill" href="https://github.com/hrittik702/shelfwise-lms"
                   >Source code <span aria-hidden="true">↗</span></a
                 >
               </p>
             </article>
-            <article id="study-stayly" class="project-record">
+            <article id="study-stayly" data-contribution="Rental listings, reviews and sign-in" class="project-record">
               <h3>Stayly</h3>
               <p class="case-kicker">
                 <span class="discipline">Full-stack</span> · <time>2026</time>
@@ -375,7 +371,7 @@
                 >
               </p>
             </article>
-            <article id="study-connect-karo" class="project-record">
+            <article id="study-connect-karo" data-contribution="Dashboards for students, alumni and admins" class="project-record">
               <h3>Connect Karo</h3>
               <p class="case-kicker">
                 <span class="discipline">Full-stack</span> · <time>2026</time>
@@ -403,7 +399,7 @@
                 >
               </p>
             </article>
-            <article id="study-drishti-ai" class="project-record">
+            <article id="study-drishti-ai" data-contribution="Video analysis API integration" class="project-record">
               <h3>Drishti AI</h3>
               <p class="case-kicker">
                 <span class="discipline">Web integration</span> · <time>2026</time>
@@ -430,7 +426,7 @@
               </p>
             </article>
             <article
-              id="study-google-antigravity"
+              id="study-google-antigravity" data-contribution="Responsive product-page recreation"
               class="project-record"
               data-cover="antigravity.webp"
               data-cover-alt="Screenshot of Hrittik’s Google Antigravity recreation"
@@ -442,14 +438,8 @@
               <p class="case-summary">
                 A recreation of the Google Antigravity product page, built in HTML and CSS.
               </p>
-              <img
-                class="case-artwork"
-                src="antigravity.webp"
-                alt="Screenshot of Hrittik’s Google Antigravity recreation"
-                loading="lazy"
-                width="1100"
-                height="656"
-              />
+              <video class="case-artwork" controls playsinline preload="none" poster="antigravity.webp"
+                aria-label="Google Antigravity interface walkthrough" src="Assets/linkedin-video-366kbps.mp4"></video>
               <dl class="case-facts">
                 <div>
                   <dt>Focus</dt>
@@ -469,7 +459,7 @@
                 >
               </p>
             </article>
-            <article id="study-spotify-clone" class="project-record">
+            <article id="study-spotify-clone" data-contribution="Music library and player interface" class="project-record">
               <h3>Spotify Clone</h3>
               <p class="case-kicker">
                 <span class="discipline">Frontend</span> · <time>2026</time>
@@ -497,7 +487,7 @@
                 >
               </p>
             </article>
-            <article id="study-portfolio" class="project-record">
+            <article id="study-portfolio" data-contribution="Accessible navigation and project browsing" class="project-record">
               <h3>Personal Portfolio</h3>
               <p class="case-kicker">
                 <span class="discipline">Web development</span> · <time>2026</time>
@@ -727,7 +717,8 @@
             <p id="contact-method">
               <a class="email-text" href="mailto:mmhrittik@gmail.com">mmhrittik@gmail.com</a
               ><br /><a href="https://github.com/hrittik702">GitHub</a> ·
-              <a href="https://www.linkedin.com/in/hrittik-maurya/">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/hrittik-maurya/">LinkedIn</a> ·
+              <a href="https://leetcode.com/u/hrittik702/">LeetCode</a>
             </p>
             <p id="contact-status" role="status" aria-live="polite"></p>
           </div>
@@ -868,14 +859,15 @@ THE SOFTWARE.
       if (FEATURED && trackEl && stageEl && canvas) {
         const ASSETS = [
           {
-            title: 'Google Antigravity UI Demo',
-            subtitle: 'Web UI · Live Walkthrough',
-            type: 'video',
-            src: 'Assets/linkedin-video-366kbps.mp4',
+            title: 'ShelfWise · Returning a library book',
+            subtitle: 'Two days overdue at ₹2 per day. Confirming the return restores one available copy and records a ₹4 fine.',
+            type: 'image',
+            src: 'shelfwise-return.webp',
+            alt: 'ShelfWise check-in screen with a ₹4 fine for The Time Machine',
           },
           {
-            title: 'NEC 2025 Rank 104 · E-Cell IIT Bombay',
-            subtitle: 'National Entrepreneurship Challenge · Certificate',
+            title: 'NEC 2025 Advanced Track · Rank 104',
+            subtitle: 'National Entrepreneurship Challenge · E-Cell IIT Bombay',
             type: 'image',
             src: 'Assets/Certificate%20of%20Hrittik_page-0001.jpg',
             alt: 'Certificate from E-Cell IIT Bombay for securing Rank 104 in NEC 2025 Advanced Track',
@@ -885,6 +877,7 @@ THE SOFTWARE.
             subtitle: 'Interface Build · Walkthrough',
             type: 'video',
             src: 'Assets/output_progressive_83e7dee8-4b9c-4116-901c-25f9d3cf9fa3.mp4',
+            poster: 'Assets/spotify-preview.webp',
           },
           {
             title: 'Delta Full-Stack · Apna College',
@@ -898,6 +891,7 @@ THE SOFTWARE.
             subtitle: 'Frontend Layout · Walkthrough',
             type: 'video',
             src: 'Assets/linkedin-video-436kbps.mp4',
+            poster: 'Assets/search-preview.webp',
           },
         ];
 
@@ -1031,8 +1025,8 @@ void main(){
                 muted: true,
                 loop: true,
                 playsInline: true,
-                preload: 'auto',
-                src: asset.src,
+                preload: 'none',
+                poster: asset.poster,
               });
               v.setAttribute('playsinline', '');
               const tex = new THREE.VideoTexture(v);
@@ -1040,12 +1034,22 @@ void main(){
               tex.minFilter = THREE.LinearFilter;
               tex.magFilter = THREE.LinearFilter;
               tex.generateMipmaps = false;
-              mat.uniforms.map.value = tex;
+              const poster = new THREE.TextureLoader().load(asset.poster, () => {
+                if (v.readyState < 2) {
+                  mat.uniforms.ready.value = 1;
+                  invalidate();
+                }
+              });
+              mat.uniforms.map.value = poster;
               card.v = v;
               card.tex = tex;
 
               const onVideoReady = () => {
                 if (!v.videoWidth || !v.videoHeight) return;
+                if (mat.uniforms.map.value === poster) {
+                  mat.uniforms.map.value = tex;
+                  poster.dispose();
+                }
                 const va = v.videoWidth / v.videoHeight;
                 const ca = CARD_W / CARD_H;
                 mat.uniforms.cover.value.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca);
@@ -1357,6 +1361,18 @@ void main(){
             invalidate();
           });
 
+          const mediaList = FEATURED.querySelector('.ribbon-media-list > div');
+          for (const asset of ASSETS) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = asset.title;
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.addEventListener('click', () => window.dispatchEvent(
+              new CustomEvent('portfolio:open-media', { detail: { ...asset, opener: button } })
+            ));
+            mediaList.append(button);
+          }
+
           stageEl.addEventListener('click', (e) => {
             if (e.target.closest('a, button')) return;
             const hit = hitTestAt(e.clientX, e.clientY);
@@ -1407,6 +1423,11 @@ void main(){
 
           new IntersectionObserver(([entry]) => {
             inView = entry.isIntersecting;
+            if (inView) {
+              for (const card of cards) {
+                if (card.v && !card.v.hasAttribute('src')) card.v.src = card.src;
+              }
+            }
             syncMode();
           }).observe(trackEl);
           document.addEventListener('visibilitychange', syncMode);
