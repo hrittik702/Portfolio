@@ -698,7 +698,7 @@ function initializePortfolio() {
         statement.style.setProperty('--aura-y', (cy - bounds.top) + 'px');
       }
       statement.classList.toggle('aura-active', overText);
-      cursor.classList.toggle('over-about', Boolean(target?.closest('#about')));
+      cursor.classList.toggle('over-about', Boolean(target?.closest('#about, #featured')));
       cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%)';
       cursor.classList.add('show');
     }
@@ -762,7 +762,6 @@ function initializePortfolio() {
 
   // Enhance the same project entries visitors can read without JavaScript.
   (() => {
-    const featured = document.getElementById('featured');
     const work = document.getElementById('work');
     const services = document.getElementById('services');
     const dialog = document.getElementById('project-dialog');
@@ -781,19 +780,11 @@ function initializePortfolio() {
       alt: record.dataset.coverAlt,
       caption: record.dataset.caption,
     }));
-    const first = projects[0];
     const projectTemplate =
       document.getElementById('project-row-template').content.firstElementChild;
-    const cover = featured.querySelector('.feature-cover');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const pointerCapable = matchMedia('(hover: hover) and (pointer: fine)');
-    const cursor = document.querySelector('.large-project-cursor');
     let opener = null;
     let activeStudy = null;
-    let pointerFrame = 0;
-    let pointerOnCover = false;
-    let clientX = 0;
-    let clientY = 0;
     let backdropDown = false;
     const textAt = (root, selector, value) => {
       root.querySelector(selector).textContent = value;
@@ -846,28 +837,6 @@ function initializePortfolio() {
       return start;
     }
 
-    if (first) {
-      featured.hidden = false;
-      const featureTitle = featured.querySelector('.featured-title');
-      featureTitle.setAttribute('aria-label', first.title);
-      const line = document.createElement('span');
-      line.className = 'feature-line';
-      line.setAttribute('aria-hidden', 'true');
-      line.textContent = first.title.toUpperCase();
-      splitWords(line, 0, 0.026);
-      featureTitle.replaceChildren(line);
-      textAt(featured, '.caption-role', first.stack);
-      cover.hidden = !first.image;
-      textAt(featured, '.caption-title', first.caption || first.title + ' — ' + first.discipline);
-      cover.setAttribute('aria-label', 'View ' + first.title + ' project details');
-      assignArtwork(cover.querySelector('img'), first, first.alt || '');
-      featured.querySelectorAll('[data-feature-opener]').forEach((link) => {
-        link.href = first.hash;
-      });
-    } else {
-      featured.hidden = true;
-    }
-
     const servicesTitle = document.getElementById('services-title');
     const headingLines = [...servicesTitle.children];
     servicesTitle.setAttribute(
@@ -906,7 +875,7 @@ function initializePortfolio() {
         { rootMargin: '0px 0px -4% 0px' }
       );
       const targets = document.querySelectorAll(
-        '.about-meta, .featured-title, .feature-caption, .project-row, ' +
+        '.about-meta, .project-row, ' +
           '.services-heading h2, .service-item, .contact-title, .contact-columns'
       );
       targets.forEach((target) => observer.observe(target));
@@ -927,53 +896,6 @@ function initializePortfolio() {
         finishToolkitEntrance();
       });
     }
-
-    function resetPointer() {
-      cancelAnimationFrame(pointerFrame);
-      pointerFrame = 0;
-      pointerOnCover = false;
-      document.body.classList.remove('work-cursor-active');
-      cover.style.removeProperty('--tilt-x');
-      cover.style.removeProperty('--tilt-y');
-    }
-
-    function renderPointer() {
-      pointerFrame = 0;
-      const rect = featured.getBoundingClientRect();
-      const x = (clientX - rect.left) / rect.width;
-      const y = (clientY - rect.top) / rect.height;
-      cover.style.setProperty('--tilt-x', (y - 0.5) * -24.2 + 'deg');
-      cover.style.setProperty('--tilt-y', (x - 0.5) * 30.8 + 'deg');
-      if (pointerOnCover)
-        cursor.style.transform = 'translate3d(' + (clientX - 50) + 'px,' + (clientY - 50) + 'px,0)';
-      document.body.classList.toggle('work-cursor-active', pointerOnCover);
-    }
-
-    function pointerMove(event) {
-      if (
-        reduceMotion.matches ||
-        !pointerCapable.matches ||
-        event.pointerType === 'touch' ||
-        document.body.classList.contains('modal-open')
-      )
-        return;
-      clientX = event.clientX;
-      clientY = event.clientY;
-      pointerOnCover = cover.contains(event.target);
-      if (!pointerFrame) pointerFrame = requestAnimationFrame(renderPointer);
-    }
-    featured.addEventListener('pointermove', pointerMove, { passive: true });
-    featured.addEventListener('pointerleave', resetPointer);
-    featured.addEventListener('pointercancel', resetPointer);
-    window.addEventListener('blur', resetPointer);
-    document.addEventListener('modalchange', resetPointer);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) resetPointer();
-    });
-    reduceMotion.addEventListener('change', () => {
-      if (reduceMotion.matches) resetPointer();
-    });
-    pointerCapable.addEventListener('change', resetPointer);
 
     for (const row of serviceList.querySelectorAll('details')) {
       const summary = row.querySelector('summary');
@@ -1078,6 +1000,7 @@ function initializePortfolio() {
 
     function dismissStudy() {
       if (!activeStudy) return;
+      dialog.querySelectorAll('video').forEach((v) => v.pause());
       dialog.close();
       activeStudy = null;
       setModalState(false);
@@ -1085,10 +1008,42 @@ function initializePortfolio() {
       opener = null;
     }
 
+    function showMediaModal(detail) {
+      if (!canOpenDialog || !detail) return;
+      textAt(dialog, '#case-title', detail.title || 'Featured Asset');
+      const kicker = document.createElement('p');
+      kicker.className = 'case-kicker';
+      kicker.textContent = detail.subtitle || '';
+      const fig = document.createElement('figure');
+      if (detail.type === 'video') {
+        const video = document.createElement('video');
+        video.src = detail.src;
+        video.controls = true;
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        fig.append(video);
+      } else {
+        const img = document.createElement('img');
+        img.className = 'case-artwork';
+        img.src = detail.src;
+        img.alt = detail.alt || detail.title || '';
+        fig.append(img);
+      }
+      dialog.querySelector('.case-body').replaceChildren(kicker, fig);
+      activeStudy = { mediaModal: true };
+      opener = document.getElementById('featured');
+      if (!dialog.open) dialog.showModal();
+      setModalState(true);
+      dialog.scrollTop = 0;
+      closeButton.focus({ preventScroll: true });
+    }
+
     function syncStudy() {
       const project = projects.find((item) => item.hash === location.hash);
       if (project && activeStudy !== project) showStudy(project);
-      else if (!project) dismissStudy();
+      else if (!project && activeStudy && !activeStudy.mediaModal) dismissStudy();
     }
 
     function visitStudy(event) {
@@ -1113,6 +1068,10 @@ function initializePortfolio() {
 
     function closeStudy() {
       if (!activeStudy) return;
+      if (activeStudy.mediaModal) {
+        dismissStudy();
+        return;
+      }
       if (history.state?.portfolioStudy) {
         history.back();
       } else {
@@ -1122,7 +1081,7 @@ function initializePortfolio() {
       }
     }
 
-    featured.addEventListener('click', visitStudy, lifecycle);
+    window.addEventListener('portfolio:open-media', (e) => showMediaModal(e.detail), lifecycle);
     projectList.addEventListener('click', visitStudy, lifecycle);
     window.addEventListener('popstate', syncStudy, lifecycle);
     window.addEventListener('hashchange', syncStudy, lifecycle);

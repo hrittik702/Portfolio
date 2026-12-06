@@ -13,6 +13,13 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23ff630f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' letter-spacing='-2'%3EHM%3C/text%3E%3C/svg%3E"
     />
     <title>Hrittik Maurya — Full-Stack Developer</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+      }
+    </script>
     <link rel="stylesheet" href="style.css" />
     <script defer src="vendor/lenis.min.js"></script>
     <script defer src="vendor/gsap.min.js"></script>
@@ -199,24 +206,84 @@
       </section>
 
       <section
-        hidden
         id="featured"
-        class="featured-project"
+        class="ribbon-section"
         tabindex="-1"
         aria-labelledby="featured-label"
       >
-        <h2 id="featured-label" class="featured-title"></h2>
-        <div class="feature-band" aria-hidden="true"></div>
-        <a class="feature-cover" data-feature-opener>
-          <img alt="" loading="lazy" />
-          <span class="cover-arrow" aria-hidden="true">↗</span>
-        </a>
-        <div class="feature-caption">
-          <p class="caption-title"></p>
-          <p class="caption-role"></p>
-          <a class="work-pill" data-feature-opener
-            >Project details <span aria-hidden="true">↗</span></a
-          >
+        <div id="track">
+          <div class="stage" id="stage">
+            <p class="section-label ribbon-kicker" id="ribbon-kicker" aria-hidden="true">Selected work</p>
+            <h2 id="featured-label" aria-label="Projects and Certifications">
+              <span class="hl" id="l1" aria-hidden="true"><span>PROJECTS &amp;</span></span>
+              <span class="hl" id="l2" aria-hidden="true"><span>CERTIFICATIONS</span></span>
+            </h2>
+            <div id="cap">Learning is never done without errors.</div>
+            <div class="showcase-header" id="showcase-header" aria-hidden="true">
+              <div class="showcase-title" id="showcase-title">Project <span>ShowCase</span></div>
+              <div class="showcase-rule" id="showcase-rule"></div>
+            </div>
+            <canvas id="gl" aria-hidden="true"></canvas>
+            <div id="name" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="ribbon-fallback" id="ribbon-fallback">
+          <div class="ribbon-fallback-head">
+            <p class="ribbon-fallback-kicker">Selected work</p>
+            <h3>Project ShowCase</h3>
+            <p class="ribbon-fallback-note">Learning is never done without errors.</p>
+          </div>
+          <div class="ribbon-fallback-grid">
+            <figure class="ribbon-fallback-card">
+              <video
+                src="Assets/linkedin-video-366kbps.mp4"
+                controls
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <figcaption>Google Antigravity UI Demo</figcaption>
+            </figure>
+            <figure class="ribbon-fallback-card">
+              <img
+                src="Assets/Certificate%20of%20Hrittik_page-0001.jpg"
+                alt="Certificate from E-Cell IIT Bombay for securing Rank 104 in NEC 2025 Advanced Track"
+                loading="lazy"
+              />
+              <figcaption>NEC 2025 Rank 104 · E-Cell IIT Bombay</figcaption>
+            </figure>
+            <figure class="ribbon-fallback-card">
+              <video
+                src="Assets/output_progressive_83e7dee8-4b9c-4116-901c-25f9d3cf9fa3.mp4"
+                controls
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <figcaption>Spotify Web Player Clone</figcaption>
+            </figure>
+            <figure class="ribbon-fallback-card">
+              <img
+                src="Assets/certificate-sigma-12-6b1228ca8e4c37a2110b37b6_page-0001.jpg"
+                alt="Apna College Delta Full Stack Web Development completion certificate for Hrittik Maurya"
+                loading="lazy"
+              />
+              <figcaption>Delta Full-Stack · Apna College</figcaption>
+            </figure>
+            <figure class="ribbon-fallback-card">
+              <video
+                src="Assets/linkedin-video-436kbps.mp4"
+                controls
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <figcaption>Google Search UI Clone</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <section id="work" class="work-section" tabindex="-1" aria-labelledby="work-label">
@@ -644,7 +711,6 @@
           <div class="case-body"></div>
         </article>
       </dialog>
-      <span class="large-project-cursor" aria-hidden="true">View<br />project</span>
 
       <section class="contact" id="contact" tabindex="-1" aria-labelledby="contact-heading">
         <h2 class="contact-title" id="contact-heading" aria-label="Get in touch">
@@ -791,5 +857,554 @@ THE SOFTWARE.
         />
       </symbol>
     </svg>
+    <script type="module">
+      import * as THREE from 'three';
+
+      const FEATURED = document.getElementById('featured');
+      const trackEl = document.getElementById('track');
+      const stageEl = document.getElementById('stage');
+      const canvas = document.getElementById('gl');
+
+      if (FEATURED && trackEl && stageEl && canvas) {
+        const ASSETS = [
+          {
+            title: 'Google Antigravity UI Demo',
+            subtitle: 'Web UI · Live Walkthrough',
+            type: 'video',
+            src: 'Assets/linkedin-video-366kbps.mp4',
+          },
+          {
+            title: 'NEC 2025 Rank 104 · E-Cell IIT Bombay',
+            subtitle: 'National Entrepreneurship Challenge · Certificate',
+            type: 'image',
+            src: 'Assets/Certificate%20of%20Hrittik_page-0001.jpg',
+            alt: 'Certificate from E-Cell IIT Bombay for securing Rank 104 in NEC 2025 Advanced Track',
+          },
+          {
+            title: 'Spotify Web Player Clone',
+            subtitle: 'Interface Build · Walkthrough',
+            type: 'video',
+            src: 'Assets/output_progressive_83e7dee8-4b9c-4116-901c-25f9d3cf9fa3.mp4',
+          },
+          {
+            title: 'Delta Full-Stack · Apna College',
+            subtitle: 'Full-Stack Web Development · Certificate',
+            type: 'image',
+            src: 'Assets/certificate-sigma-12-6b1228ca8e4c37a2110b37b6_page-0001.jpg',
+            alt: 'Apna College Delta Full Stack Web Development completion certificate for Hrittik Maurya',
+          },
+          {
+            title: 'Google Search UI Clone',
+            subtitle: 'Frontend Layout · Walkthrough',
+            type: 'video',
+            src: 'Assets/linkedin-video-436kbps.mp4',
+          },
+        ];
+
+        const $ = (id) => document.getElementById(id);
+        const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+        const mix = (a, b, t) => a + (b - a) * t;
+        const ease = (t) => t * t * (3 - 2 * t);
+        const out = (t) => 1 - (1 - t) ** 3;
+        const span = (p, a, b) => clamp((p - a) / (b - a));
+        const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        } catch {
+          renderer = null;
+        }
+
+        if (!renderer) {
+          FEATURED.classList.add('ribbon-no-gl');
+        } else {
+          renderer.setClearColor(0, 0);
+          renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+          const scene = new THREE.Scene();
+          const FOV = 35;
+          const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+
+          let path;
+          let PATH_L = 1;
+          const SAMPLES = 1200;
+          const pathP = [];
+          const pathT = [];
+          const PH0 = -1.5;
+          const PH1 = Math.PI * 2 + 1.35;
+
+          function buildPath() {
+            const pts = [];
+            for (let i = 0; i <= 160; i++) {
+              const t = i / 160;
+              const ph = mix(PH0, PH1, t);
+              const cs = Math.cos(ph);
+              const u = 2 * t - 1;
+              const depth = cs > 0 ? 7.6 + 16.4 * cs ** 0.9 : 7.6 + 2.2 * cs;
+              const edge = 0.84 + 0.5 * span(0.14 - t, 0, 0.14) + 0.8 * span(t, 0.84, 1);
+              pts.push(
+                new THREE.Vector3(
+                  edge * Math.sin(ph) * depth * 0.561,
+                  0.5 * Math.sign(u) * Math.abs(u) ** 1.4 * depth * 0.63,
+                  -depth
+                )
+              );
+            }
+            path = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+            path.arcLengthDivisions = 1500;
+            PATH_L = path.getLength();
+            pathP.length = pathT.length = 0;
+            for (let i = 0; i <= SAMPLES; i++) {
+              const u = i / SAMPLES;
+              pathP.push(path.getPointAt(u));
+              pathT.push(path.getTangentAt(u));
+            }
+          }
+
+          const at = (s, outPos, outTan) => {
+            const f = clamp(s / PATH_L) * SAMPLES;
+            const i = Math.min(SAMPLES - 1, Math.floor(f));
+            const k = f - i;
+            outPos.lerpVectors(pathP[i], pathP[i + 1], k);
+            outTan.lerpVectors(pathT[i], pathT[i + 1], k).normalize();
+          };
+
+          const CARD_W = 2.1;
+          const CARD_H = 1.32;
+          const GAP = 0.06;
+          const STEP = CARD_W + GAP;
+          const NX = 28;
+          const NY = 3;
+
+          const vs = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+          const fs = `uniform sampler2D map;uniform vec2 cover;uniform float aspect,ready,radius,hover;varying vec2 vUv;
+void main(){
+  vec2 q=(abs(vUv-.5)-.5)*vec2(aspect,1.)+radius;
+  float d=length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
+  float px=fwidth(d),a=1.-smoothstep(-px,px,d);
+  if(a<.01)discard;
+  vec2 uv=vUv;if(!gl_FrontFacing)uv.x=1.-uv.x;
+  vec3 c=mix(vec3(.075),texture2D(map,(uv-.5)*cover+.5).rgb,ready);
+  float edge=smoothstep(-.013-px,-.013,d);
+  vec3 rim=mix(vec3(1.),vec3(1.,.388,.059),hover);
+  gl_FragColor=vec4(mix(c,rim,edge*mix(.12,.58,hover)),a);
+}`;
+
+          const placeholderTex = new THREE.DataTexture(new Uint8Array([19, 19, 19, 255]), 1, 1);
+          placeholderTex.needsUpdate = true;
+
+          const cards = ASSETS.map((asset, i) => {
+            const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
+            const mat = new THREE.ShaderMaterial({
+              vertexShader: vs,
+              fragmentShader: fs,
+              transparent: true,
+              side: THREE.DoubleSide,
+              uniforms: {
+                map: { value: placeholderTex },
+                cover: { value: new THREE.Vector2(1, 1) },
+                aspect: { value: CARD_W / CARD_H },
+                ready: { value: 0 },
+                radius: { value: 0.018 },
+                hover: { value: 0 },
+              },
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.frustumCulled = false;
+            scene.add(mesh);
+
+            const card = {
+              i,
+              ...asset,
+              v: null,
+              tex: null,
+              geo,
+              mat,
+              mesh,
+              rect: null,
+              hover: 0,
+            };
+
+            if (asset.type === 'video') {
+              const v = document.createElement('video');
+              Object.assign(v, {
+                muted: true,
+                loop: true,
+                playsInline: true,
+                preload: 'auto',
+                src: asset.src,
+              });
+              v.setAttribute('playsinline', '');
+              const tex = new THREE.VideoTexture(v);
+              tex.colorSpace = THREE.NoColorSpace;
+              tex.minFilter = THREE.LinearFilter;
+              tex.magFilter = THREE.LinearFilter;
+              tex.generateMipmaps = false;
+              mat.uniforms.map.value = tex;
+              card.v = v;
+              card.tex = tex;
+
+              const onVideoReady = () => {
+                if (!v.videoWidth || !v.videoHeight) return;
+                const va = v.videoWidth / v.videoHeight;
+                const ca = CARD_W / CARD_H;
+                mat.uniforms.cover.value.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca);
+                mat.uniforms.ready.value = 1;
+              };
+              v.addEventListener('loadeddata', onVideoReady);
+              v.addEventListener('canplay', onVideoReady);
+              if (v.readyState >= 2) onVideoReady();
+            } else {
+              const img = new Image();
+              img.decoding = 'async';
+              img.onload = () => {
+                const cw = 1280;
+                const ch = 805;
+                const pad = 12;
+                const cvs = document.createElement('canvas');
+                cvs.width = cw;
+                cvs.height = ch;
+                const ctx = cvs.getContext('2d');
+                if (ctx) {
+                  ctx.fillStyle = '#0e0e10';
+                  ctx.fillRect(0, 0, cw, ch);
+                  const scale = Math.min(
+                    (cw - pad * 2) / img.naturalWidth,
+                    (ch - pad * 2) / img.naturalHeight
+                  );
+                  const dw = img.naturalWidth * scale;
+                  const dh = img.naturalHeight * scale;
+                  ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+                }
+                const tex = new THREE.CanvasTexture(cvs);
+                tex.colorSpace = THREE.NoColorSpace;
+                tex.minFilter = THREE.LinearFilter;
+                tex.magFilter = THREE.LinearFilter;
+                tex.generateMipmaps = false;
+                tex.needsUpdate = true;
+                mat.uniforms.map.value = tex;
+                mat.uniforms.cover.value.set(1, 1);
+                mat.uniforms.ready.value = 1;
+                card.tex = tex;
+              };
+              img.src = asset.src;
+            }
+
+            return card;
+          });
+
+          const GZ = 8;
+          let W = 1;
+          let H = 1;
+          let asp = 1;
+          let tanH = 0.3153;
+
+          function resize() {
+            W = stageEl.clientWidth || innerWidth;
+            H = stageEl.clientHeight || innerHeight;
+            asp = W / H;
+            renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+            renderer.setSize(W, H, false);
+            camera.aspect = asp;
+            camera.fov = asp < 16 / 9 ? (Math.atan(0.561 / asp) * 360) / Math.PI : FOV;
+            camera.updateProjectionMatrix();
+            tanH = Math.tan((camera.fov * Math.PI) / 360);
+          }
+
+          addEventListener('resize', resize);
+          resize();
+          buildPath();
+
+          const DESKTOP_SLOTS = [
+            { x: -0.295, y: 0.115, s: 0.98, rot: -0.028, dirX: -1, dirY: 1 },
+            { x: 0.025, y: 0.16, s: 0.95, rot: 0.02, dirX: 0.15, dirY: 1 },
+            { x: 0.32, y: 0.075, s: 1.0, rot: 0.026, dirX: 1, dirY: 1 },
+            { x: -0.18, y: -0.205, s: 0.96, rot: 0.022, dirX: -0.75, dirY: -1 },
+            { x: 0.17, y: -0.245, s: 1.02, rot: -0.024, dirX: 0.75, dirY: -1 },
+          ];
+          const MOBILE_SLOTS = [
+            { x: -0.22, y: 0.2, s: 0.98, rot: -0.025, dirX: -1, dirY: 1 },
+            { x: 0.23, y: 0.16, s: 0.96, rot: 0.025, dirX: 1, dirY: 1 },
+            { x: -0.21, y: -0.04, s: 1.0, rot: 0.02, dirX: -1, dirY: 0.2 },
+            { x: 0.22, y: -0.09, s: 0.96, rot: -0.022, dirX: 1, dirY: -0.4 },
+            { x: -0.02, y: -0.31, s: 1.04, rot: 0.015, dirX: 0, dirY: -1 },
+          ];
+
+          function grid(i) {
+            const vh = 2 * GZ * tanH;
+            const vw = vh * asp;
+            const wide = asp >= 0.9;
+            const slot = (wide ? DESKTOP_SLOTS : MOBILE_SLOTS)[i] || DESKTOP_SLOTS[0];
+            const cw = vw * (wide ? 0.215 : 0.4) * slot.s;
+            const ch = cw / (CARD_W / CARD_H);
+            return {
+              x: slot.x * vw,
+              y: slot.y * vh,
+              w: cw,
+              h: ch,
+              vw,
+              vh,
+              rot: slot.rot,
+              dirX: slot.dirX,
+              dirY: slot.dirY,
+            };
+          }
+
+          let target = 0;
+          let p = 0;
+          let glLost = false;
+          let needsFirstPaint = true;
+          const nameEl = $('name');
+          let activeHit = null;
+          const lastPointer = { active: false, x: 0, y: 0 };
+
+          function clearHover() {
+            activeHit = null;
+            nameEl.style.opacity = 0;
+            stageEl.style.cursor = '';
+            document.body.classList.remove('ribbon-card-hover');
+          }
+
+          function hitTestAt(clientX, clientY) {
+            let hit = null;
+            const sr = stageEl.getBoundingClientRect();
+            if (p > 0.8 && sr.width > 0 && sr.height > 0) {
+              const lx = clientX - sr.left;
+              const ly = clientY - sr.top;
+              const nx = lx / sr.width - 0.5;
+              const ny = 0.5 - ly / sr.height;
+              for (const c of cards) {
+                const g = c.rect;
+                if (!g) continue;
+                const x = nx * g.vw;
+                const y = ny * g.vh;
+                const halfW = g.w * 0.5 * (1 + 0.05 * c.hover);
+                const minY = g.y - g.h * 0.5;
+                const maxY = g.y + g.h * (0.5 + 0.13 * c.hover);
+                if (Math.abs(x - g.x) < halfW && y >= minY && y <= maxY) hit = c;
+              }
+              if (hit) {
+                const tx = clamp(lx + 14, 12, Math.max(12, sr.width - 260));
+                const ty = clamp(ly + 16, 12, Math.max(12, sr.height - 46));
+                nameEl.style.transform = `translate(${tx}px,${ty}px)`;
+              }
+            }
+            activeHit = hit;
+            nameEl.style.opacity = hit ? 1 : 0;
+            if (hit) nameEl.textContent = hit.title;
+            stageEl.style.cursor = hit ? 'pointer' : '';
+            document.body.classList.toggle('ribbon-card-hover', Boolean(hit));
+            return hit;
+          }
+
+          const readScroll = () => {
+            const rect = trackEl.getBoundingClientRect();
+            const scrollable = Math.max(1, trackEl.offsetHeight - innerHeight);
+            target = clamp(-rect.top / scrollable);
+          };
+          addEventListener('scroll', readScroll, { passive: true });
+          readScroll();
+
+          const op = new THREE.Vector3();
+          const ot = new THREE.Vector3();
+          const up = new THREE.Vector3();
+          const Y = new THREE.Vector3(0, 1, 0);
+          const vp = new THREE.Vector3();
+
+          function poseRibbon(c, head) {
+            const pos = c.geo.attributes.position;
+            const centre = head - c.i * STEP;
+            for (let iy = 0; iy <= NY; iy++) {
+              for (let ix = 0; ix <= NX; ix++) {
+                const k = iy * (NX + 1) + ix;
+                const lu = ix / NX - 0.5;
+                const lv = 0.5 - iy / NY;
+                at(centre + lu * CARD_W, op, ot);
+                up.copy(Y).addScaledVector(ot, -Y.dot(ot)).normalize();
+                vp.copy(op).addScaledVector(up, lv * CARD_H);
+                pos.setXYZ(k, vp.x, vp.y, vp.z);
+              }
+            }
+            pos.needsUpdate = true;
+            c.mesh.renderOrder = 0;
+          }
+
+          function poseGrid(c, q) {
+            const g = grid(c.i);
+            const pos = c.geo.attributes.position;
+            const h = c.hover * q;
+            const scale = 1 + 0.03 * h;
+            const liftY = g.h * 0.11 * h;
+            const liftZ = 0.44 * h;
+            const ox = g.dirX * g.vw * 0.55 * (1 - q);
+            const oy = g.dirY * g.vh * 0.5 * (1 - q);
+            const angle = mix(c.i % 2 ? -0.22 : 0.22, g.rot * (1 - 0.65 * h), q);
+            const cs = Math.cos(angle);
+            const sn = Math.sin(angle);
+            for (let iy = 0; iy <= NY; iy++) {
+              for (let ix = 0; ix <= NX; ix++) {
+                const k = iy * (NX + 1) + ix;
+                const x = (ix / NX - 0.5) * g.w * scale;
+                const y = (0.5 - iy / NY) * g.h * scale;
+                pos.setXYZ(
+                  k,
+                  g.x + ox + x * cs - y * sn,
+                  g.y + oy + liftY + x * sn + y * cs,
+                  -GZ + liftZ - (1 - q) * 0.6 * Math.sin((ix / NX) * Math.PI)
+                );
+              }
+            }
+            pos.needsUpdate = true;
+            c.mesh.renderOrder = Math.round(h * 100);
+            c.rect = g;
+          }
+
+          const RIB_A = 0.04;
+          const RIB_B = 0.6;
+
+          function render() {
+            const pp = p;
+            const combineActive = pp > 0.8 && !document.body.classList.contains('modal-open');
+            if (combineActive && lastPointer.active) hitTestAt(lastPointer.x, lastPointer.y);
+            else if (!combineActive && activeHit) clearHover();
+
+            for (const c of cards) {
+              const goal = combineActive && c === activeHit ? 1 : 0;
+              c.hover += (goal - c.hover) * 0.14;
+              if (Math.abs(goal - c.hover) < 0.001) c.hover = goal;
+              c.mat.uniforms.hover.value = c.hover;
+            }
+
+            const rise = 1 - out(span(pp, 0, 0.14));
+            const run = mix(-12, 72, span(pp, 0, 0.58));
+            const tracking = mix(0.015, -0.045, out(span(pp, 0, 0.22)));
+            $('l1').style.transform = `translate3d(${run}vw,${rise * 8}vh,0)`;
+            $('l2').style.transform = `translate3d(${-run}vw,${rise * 8}vh,0)`;
+            $('l1').style.letterSpacing = `${tracking}em`;
+            $('l2').style.letterSpacing = `${tracking}em`;
+            const headlineAlpha = 1 - span(pp, 0.52, 0.62);
+            $('l1').style.opacity = headlineAlpha;
+            $('l2').style.opacity = headlineAlpha;
+            const capA = 1 - span(pp, 0.5, 0.58);
+            $('cap').style.opacity = capA;
+            $('cap').style.transform = `translate(-50%,calc(-50% + ${rise * 8}vh))`;
+            $('ribbon-kicker').style.opacity = 1 - span(pp, 0.58, 0.68);
+
+            const sh = out(span(pp, 0.64, 0.84));
+            const shAlpha = span(pp, 0.64, 0.78);
+            $('showcase-header').style.opacity = shAlpha;
+            $('showcase-header').style.transform = `translate3d(-50%,${(1 - sh) * 28}px,0) scale(${mix(0.95, 1, sh)})`;
+            $('showcase-title').style.letterSpacing = `${mix(0.05, -0.035, sh)}em`;
+            $('showcase-rule').style.transform = `scaleX(${ease(span(pp, 0.7, 0.88))})`;
+
+            const pr = span(pp, RIB_A, RIB_B);
+            const head = mix(0, PATH_L + cards.length * STEP, pr);
+            for (const c of cards) {
+              const s = head - c.i * STEP;
+              const end = PATH_L - CARD_W;
+              if (s < end) {
+                c.mesh.visible = s > CARD_W;
+                c.rect = null;
+                if (c.mesh.visible) poseRibbon(c, head);
+              } else {
+                const st = mix(RIB_A, RIB_B, (end + c.i * STEP) / (PATH_L + cards.length * STEP));
+                const q = out(span(pp, st, st + 0.13));
+                c.mesh.visible = q > 0.001;
+                if (c.mesh.visible) poseGrid(c, q);
+              }
+            }
+            renderer.render(scene, camera);
+          }
+
+          function updateHover(e) {
+            if (e.pointerType !== 'touch') {
+              lastPointer.active = true;
+              lastPointer.x = e.clientX;
+              lastPointer.y = e.clientY;
+            }
+            hitTestAt(e.clientX, e.clientY);
+          }
+
+          stageEl.addEventListener('pointermove', updateHover);
+          stageEl.addEventListener('pointerleave', () => {
+            lastPointer.active = false;
+            clearHover();
+          });
+
+          stageEl.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            const hit = hitTestAt(e.clientX, e.clientY);
+            if (!hit) return;
+            const detail = {
+              title: hit.title,
+              subtitle: hit.subtitle,
+              type: hit.type,
+              src: hit.src,
+              alt: hit.alt || hit.title,
+            };
+            if (e.pointerType === 'touch') {
+              lastPointer.active = false;
+              clearHover();
+            }
+            window.dispatchEvent(new CustomEvent('portfolio:open-media', { detail }));
+          });
+
+          function pauseVideos() {
+            for (const c of cards) {
+              if (c.v && !c.v.paused) c.v.pause();
+            }
+          }
+
+          function syncMode() {
+            const active = !motionQuery.matches && !glLost;
+            FEATURED.classList.toggle('ribbon-gl-ready', active);
+            FEATURED.classList.toggle('ribbon-no-gl', !active && glLost);
+            if (!active) pauseVideos();
+            else {
+              needsFirstPaint = true;
+              readScroll();
+            }
+          }
+
+          canvas.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();
+            glLost = true;
+            syncMode();
+          });
+          canvas.addEventListener('webglcontextrestored', () => {
+            glLost = false;
+            syncMode();
+          });
+          motionQuery.addEventListener('change', syncMode);
+          syncMode();
+
+          function loop() {
+            const rect = trackEl.getBoundingClientRect();
+            const inView = rect.bottom > -120 && rect.top < innerHeight + 120;
+            const canRun =
+              !motionQuery.matches &&
+              !glLost &&
+              !document.hidden &&
+              !document.body.classList.contains('modal-open');
+
+            if (canRun && (inView || needsFirstPaint)) {
+              p += (target - p) * 0.09;
+              if (Math.abs(target - p) < 0.00005) p = target;
+              for (const c of cards) {
+                if (!c.v) continue;
+                if (inView && c.mesh.visible && c.v.paused) c.v.play().catch(() => {});
+                else if ((!inView || !c.mesh.visible) && !c.v.paused) c.v.pause();
+              }
+              render();
+              needsFirstPaint = false;
+            } else {
+              pauseVideos();
+            }
+            requestAnimationFrame(loop);
+          }
+          requestAnimationFrame(loop);
+        }
+      }
+    </script>
   </body>
 </html>
