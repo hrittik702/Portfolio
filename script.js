@@ -660,16 +660,6 @@ window.addEventListener('pagehide',event => {
     return row;
   }
 
-  function labelDisclosure(button, expanded, title) {
-    const marker = document.createElement('span');
-    marker.setAttribute('aria-hidden', 'true');
-    marker.textContent = expanded ? '−' : '+';
-    const verb = expanded ? 'Close' : 'Explore';
-    button.replaceChildren(verb + ' ', marker);
-    button.setAttribute('aria-expanded', String(expanded));
-    button.setAttribute('aria-label', verb + ' ' + title);
-  }
-
   const canOpenDialog = typeof dialog.showModal === 'function';
   if (canOpenDialog) {
     projectList.replaceChildren(...projects.map(makeProjectRow));
@@ -780,14 +770,31 @@ window.addEventListener('pagehide',event => {
   });
   pointerCapable.addEventListener('change', resetPointer);
 
-  serviceList.addEventListener('click', event => {
-    const button = event.target.closest('.service-toggle');
-    if (!button) return;
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    const expanded = panel.hidden;
-    panel.hidden = !expanded;
-    labelDisclosure(button, expanded, button.closest('.service-item').querySelector('h3').textContent);
-  });
+  for (const row of serviceList.querySelectorAll('details')) {
+    let hoverOpened = false;
+    row.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || row.open) return;
+      hoverOpened = true;
+      row.open = true;
+    }, lifecycle);
+
+    function collapseAfterHover() {
+      if (hoverOpened && !row.matches(':hover, :focus-within')) {
+        row.open = false;
+        hoverOpened = false;
+      }
+    }
+    row.addEventListener('pointerleave', collapseAfterHover, lifecycle);
+    row.addEventListener('focusout', () => queueMicrotask(collapseAfterHover), lifecycle);
+    row.querySelector('summary').addEventListener('click', () => { hoverOpened = false; }, lifecycle);
+    row.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && row.open) {
+        row.querySelector('summary').focus();
+        row.open = false;
+        hoverOpened = false;
+      }
+    }, lifecycle);
+  }
 
   function showStudy(project, trigger) {
     if (!canOpenDialog) return;
