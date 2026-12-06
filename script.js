@@ -605,18 +605,12 @@ function initializePortfolio() {
         statement.replaceChildren(...originalLines);
       }
       function measureLines() {
-        const copy = statement.textContent.trim().replace(/\s+/g, ' ');
-        const text = document.createTextNode(copy);
-        statement.replaceChildren(text);
-        const range = document.createRange();
         const lines = [];
         let previousTop = -Infinity;
-        for (const match of copy.matchAll(/\S+/g)) {
-          range.setStart(text, match.index);
-          range.setEnd(text, match.index + match[0].length);
-          const top = range.getBoundingClientRect().top;
+        for (const word of statement.querySelectorAll('.about-word')) {
+          const top = word.getBoundingClientRect().top;
           if (Math.abs(top - previousTop) > 1) lines.push([]);
-          lines[lines.length - 1].push(match[0]);
+          lines[lines.length - 1].push(word);
           previousTop = top;
         }
         const nodes = lines.flatMap((words, index) => {
@@ -625,7 +619,10 @@ function initializePortfolio() {
           group.className = 'group';
           line.className = 'line';
           line.style.setProperty('--i', index);
-          line.textContent = words.join(' ');
+          words.forEach((word, i) => {
+            if (i) line.append(' ');
+            line.append(word);
+          });
           group.append(line);
           return [group, ' '];
         });
@@ -656,63 +653,15 @@ function initializePortfolio() {
       reducedMotion.addEventListener('change', onMotion, lifecycle);
       disposePage.push(() => observer.disconnect());
     }
-    const artwork = document.querySelector('.statement-art');
+  }
+
+  function setupCursor() {
     const cursor = document.querySelector('.cursor');
-    let frame = 0,
-      x = 0,
-      y = 0,
-      targetX = 0,
-      targetY = 0,
-      previous = 0,
-      hideTimer,
-      active = false;
     const canTrack = () =>
       finePointer.matches &&
       !reducedMotion.matches &&
       !document.hidden &&
       !document.body.classList.contains('modal-open');
-    function follow(time) {
-      const fraction = 1 - Math.exp(-Math.max(0, time - previous) / 140);
-      previous = time;
-      x += (targetX - x) * fraction;
-      y += (targetY - y) * fraction;
-      artwork.style.transform = 'translate3d(' + (x - 140) + 'px,' + (y - 168) + 'px,0)';
-      frame =
-        Math.max(Math.abs(targetX - x), Math.abs(targetY - y)) > 0.1
-          ? requestAnimationFrame(follow)
-          : 0;
-    }
-    function hideArt() {
-      active = false;
-      artwork.classList.remove('show');
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => artwork.classList.remove('tracking'), 230);
-      cancelAnimationFrame(frame);
-      frame = 0;
-    }
-    statement.addEventListener(
-      'pointermove',
-      (e) => {
-        if (!canTrack() || e.pointerType === 'touch') return;
-        targetX = e.clientX;
-        targetY = e.clientY;
-        if (!active) {
-          active = true;
-          x = targetX;
-          y = targetY;
-          clearTimeout(hideTimer);
-          artwork.classList.add('tracking');
-          void artwork.offsetWidth;
-          artwork.classList.add('show');
-        }
-        if (!frame) {
-          previous = performance.now();
-          frame = requestAnimationFrame(follow);
-        }
-      },
-      { passive: true, ...lifecycle }
-    );
-    statement.addEventListener('pointerleave', hideArt, lifecycle);
     let cursorFrame = 0,
       cx,
       cy;
@@ -720,7 +669,6 @@ function initializePortfolio() {
       cancelAnimationFrame(cursorFrame);
       cursorFrame = 0;
       cursor.classList.remove('show');
-      hideArt();
     }
     document.addEventListener(
       'pointermove',
@@ -744,16 +692,14 @@ function initializePortfolio() {
     [reducedMotion, finePointer].forEach((query) =>
       query.addEventListener('change', hide, lifecycle)
     );
-    disposePage.push(() => {
-      hide();
-      clearTimeout(hideTimer);
-    });
+    disposePage.push(hide);
   }
 
   configurePersona();
   setupMenu();
   startClock();
   setupAbout();
+  setupCursor();
   const readyFonts = document.fonts
     ? Promise.all([
         document.fonts.load('500 24px MonaSemi'),

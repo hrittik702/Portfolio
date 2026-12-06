@@ -573,17 +573,19 @@ body.modal-open {
   container-type: inline-size;
 }
 .about {
-  min-height: 900px;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-top: 40px;
-  padding-bottom: 50px;
+  justify-content: center;
+  gap: clamp(24px, 5dvh, 52px);
+  padding-block: clamp(28px, 5dvh, 56px);
 }
 .section-label {
   font: 400 18px/1.2 var(--utility);
 }
 .statement {
-  margin: 65px 0 0;
+  margin: 0;
   font: 500 clamp(30px, 6.7vw, 96px)/0.98 var(--display);
   font-size: clamp(30px, 6.7cqw, 96px);
   letter-spacing: -0.04em;
@@ -614,8 +616,6 @@ body.modal-open {
   align-items: end;
   justify-content: space-between;
   gap: 32px;
-  padding-top: 80px;
-  margin-top: auto;
 }
 .about-meta > p {
   max-width: 475px;
@@ -641,30 +641,10 @@ body.modal-open {
   padding: 10px 14px;
   font: 14px/1.15 var(--utility);
 }
-.statement-art {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 280px;
-  z-index: 8;
-  pointer-events: none;
-  visibility: hidden;
-}
-.statement-art img {
-  width: 100%;
-  display: block;
-  opacity: 0;
-  transform: scale(0.94);
-  transition:
-    opacity 0.22s,
-    transform 0.3s var(--out);
-}
-.statement-art.tracking {
-  visibility: visible;
-}
-.statement-art.show img {
-  opacity: 1;
-  transform: scale(1);
+@media (any-hover: hover) {
+  .about-word:hover {
+    color: var(--orange);
+  }
 }
 .contact {
   padding-block: 110px 36px;
@@ -767,14 +747,6 @@ body.modal-open {
   .hero-content {
     margin-top: 155px;
   }
-  .about {
-    min-height: 1050px;
-  }
-}
-@media (max-width: 1200px) {
-  .about {
-    min-height: 820px;
-  }
 }
 @media (max-width: 900px) {
   .hero {
@@ -838,18 +810,12 @@ body.modal-open {
   }
 }
 @media (max-width: 560px) {
-  .about {
-    min-height: 0;
-    padding-block: 38px 50px;
-  }
   .statement {
-    margin-top: 45px;
     font-size: clamp(30px, 9vw, 47px);
     font-size: clamp(30px, 9cqw, 47px);
   }
   .about-meta {
     flex-direction: column;
-    padding-top: 55px;
     gap: 32px;
     font-size: 16px;
   }
@@ -958,7 +924,6 @@ body.modal-open {
     color: var(--orange);
   }
   .cursor,
-  .statement-art,
   .portrait-canvas,
   .fallback-glow {
     display: none !important;
