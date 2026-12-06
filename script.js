@@ -375,7 +375,7 @@ function setupMenu() {
   const panel = document.getElementById('menu-panel');
   const toggle = document.getElementById('menu-toggle');
   const scrim = layer.querySelector('.nav-scrim');
-  const outside = document.querySelectorAll('main,.hero-content,.hero-foot,.skip,.nav-line .talk,.nav-line .clock');
+  const outside = document.querySelectorAll('main,.hero-content,.hero-foot,.skip,.nav-line .hero-socials,.nav-line .clock');
   const inMenu = [toggle, ...panel.querySelectorAll('a')];
   function change(open, returnFocus = true) {
     if (open && document.body.classList.contains('modal-open')) return;

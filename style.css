@@ -139,12 +139,23 @@ section:focus,header:focus{outline:none}
 .nav-line>*{pointer-events:auto}
 .clock{font:400 16px/1.24 var(--utility);font-variant-numeric:tabular-nums;justify-self:start}
 .clock small{display:block;color:#aaa;font-size:10px;letter-spacing:.09em;margin-bottom:4px}
-.talk{justify-self:end}
+.hero-socials { justify-self: end; display: flex; gap: 4px; }
+.hero-socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #141414;
+  color: #e9e6df;
+}
+.hero-socials a:is(:hover, :focus-visible) { color: var(--orange); border-color: currentColor; }
 .menu-toggle{height:48px;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;color:#fff;font:14px/1 var(--utility);padding:0 5px}
 .mark{height:13px;display:flex;align-items:center;gap:3px}
 .mark i{width:3px;height:var(--h);background:currentColor;transition:height .28s var(--out)}
 .menu-toggle[aria-expanded="true"] i{height:4px}
-.nav-layer[aria-modal="true"] .nav-line :is(.clock,.talk){visibility:hidden}
+.nav-layer[aria-modal="true"] .nav-line :is(.clock,.hero-socials){visibility:hidden}
 .nav-scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:0}
 .menu-panel{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:105px 40px 42px;min-height:507px;max-height:100svh;overflow:auto;background:#000;border-bottom:1px solid #333;z-index:1}
 .menu-panel.open{animation:panel-in .42s var(--out) both}
@@ -256,7 +267,6 @@ body.modal-open{overflow:hidden}
   .hero-content{margin-top:145px}
   .nav-line{padding-top:20px}
   .clock{font-size:14px}
-  .talk{min-height:44px;padding:12px 15px;font-size:15px}
   .down{width:46px;height:46px;margin-top:20px;margin-left:calc(70% - 23px)}
   .down svg{width:23px;height:23px}
   .hero-foot{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding-bottom:28px}
@@ -615,7 +625,7 @@ html.lenis-stopped { overflow: clip; }
 
 
 .no-js .menu-toggle, .no-js .clock{display:none}
-.no-js .talk{grid-column:3}
+.no-js .hero-socials{grid-column:3}
 .no-js .nav-line{align-items:center}
 .no-js .nojs-nav{position:absolute;z-index:5;top:32px;left:3%;display:flex;gap:12px;font:14px Arial,sans-serif}
 .no-js .nojs-nav a{padding-block:9px}
