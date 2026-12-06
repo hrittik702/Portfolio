@@ -486,7 +486,11 @@ body.modal-open{overflow:hidden}
 .service-index { color: #aaa; font: 400 14px/1.2 "PP Neue Montreal", Arial, sans-serif; }
 .service-item h3 { margin: 0; font: 500 24px/1.15 MonaSemi, Arial, sans-serif; letter-spacing: -.025em; }
 .service-scope, .service-description { margin: 0; font: 400 18px/1.4 Mona, Arial, sans-serif; }
-.service-scope { color: #b8b8b8; }
+.tool-symbols { position: absolute; pointer-events: none; }
+.service-scope { display: flex; flex-wrap: wrap; gap: 8px 20px; color: #ccc; }
+.tool { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.tool svg { width: 1.1em; height: 1.1em; flex: none; fill: currentColor; color: #e9e6df; }
+.service-item[open] .tool svg { color: var(--orange); }
 .case-close {
   min-height: 44px;
   justify-self: end;
