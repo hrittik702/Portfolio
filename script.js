@@ -688,6 +688,54 @@ function initializePortfolio() {
   }
 
   configurePersona();
+  const ribbon = document.querySelector('.ribbon-section');
+  const strip = ribbon.querySelector('.ribbon-fallback-grid');
+  const track = ribbon.querySelector('.ribbon-fallback');
+  const stage = ribbon.querySelector('.ribbon-mobile-stage');
+  const mobileMotion = matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)');
+  let ribbonFrame = 0;
+  let ribbonInView = true;
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      ribbonInView = entry.isIntersecting;
+      if (ribbonInView) queueMobileRibbon();
+    });
+    observer.observe(track);
+    disposePage.push(() => observer.disconnect());
+  }
+  function moveMobileRibbon() {
+    ribbonFrame = 0;
+    if (!mobileMotion.matches) return;
+    const bounds = track.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, -bounds.top / Math.max(1, bounds.height - stage.offsetHeight)));
+    strip.style.transform = 'translateX(' + (-progress * (strip.scrollWidth - strip.clientWidth)) + 'px)';
+  }
+  function queueMobileRibbon() {
+    if (mobileMotion.matches && ribbonInView && !ribbonFrame) ribbonFrame = requestAnimationFrame(moveMobileRibbon);
+  }
+  function syncMobileRibbon() {
+    ribbon.classList.toggle('mobile-ribbon', mobileMotion.matches);
+    strip.style.removeProperty('transform');
+    queueMobileRibbon();
+  }
+  mobileMotion.addEventListener('change', syncMobileRibbon, lifecycle);
+  window.addEventListener('scroll', queueMobileRibbon, { passive: true, ...lifecycle });
+  window.addEventListener('resize', queueMobileRibbon, lifecycle);
+  syncMobileRibbon();
+
+  const mediaList = ribbon.querySelector('.ribbon-media-list > div');
+  for (const figure of strip.querySelectorAll('figure')) {
+    const media = figure.querySelector('img, video');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = figure.querySelector('figcaption').textContent;
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => window.dispatchEvent(new CustomEvent('portfolio:open-media', {
+      detail: { title: button.textContent, type: media.matches('img') ? 'image' : 'video',
+        src: media.src, alt: media.alt, opener: button }
+    })), lifecycle);
+    mediaList.append(button);
+  }
   setupMenu();
   startClock();
   setupAbout();

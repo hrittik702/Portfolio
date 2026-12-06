@@ -228,8 +228,9 @@
             <div id="name" aria-hidden="true"></div>
           </div>
         </div>
-        <details class="ribbon-media-list"><summary>Browse showcase media</summary><div></div></details>
+
         <div class="ribbon-fallback" id="ribbon-fallback">
+          <div class="ribbon-mobile-stage">
           <div class="ribbon-fallback-head">
             <p class="ribbon-fallback-kicker">Portfolio highlights</p>
             <h3>Projects &amp; certificates</h3>
@@ -279,7 +280,9 @@
               <figcaption>Google Search UI Clone</figcaption>
             </figure>
           </div>
+          </div>
         </div>
+        <details class="ribbon-media-list"><summary>Browse showcase media</summary><div></div></details>
       </section>
       <section id="work" class="work-section" tabindex="-1" aria-labelledby="work-label">
         <div class="work-heading"><h2 id="work-label">Projects</h2></div>
@@ -901,6 +904,7 @@ THE SOFTWARE.
         const ease = (t) => t * t * (3 - 2 * t);
         const out = (t) => 1 - (1 - t) ** 3;
         const span = (p, a, b) => clamp((p - a) / (b - a));
+        const mobileRibbon = matchMedia('(max-width: 760px)');
         const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 
         let renderer;
@@ -1361,18 +1365,6 @@ void main(){
             invalidate();
           });
 
-          const mediaList = FEATURED.querySelector('.ribbon-media-list > div');
-          for (const asset of ASSETS) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = asset.title;
-            button.setAttribute('aria-haspopup', 'dialog');
-            button.addEventListener('click', () => window.dispatchEvent(
-              new CustomEvent('portfolio:open-media', { detail: { ...asset, opener: button } })
-            ));
-            mediaList.append(button);
-          }
-
           stageEl.addEventListener('click', (e) => {
             if (e.target.closest('a, button')) return;
             const hit = hitTestAt(e.clientX, e.clientY);
@@ -1399,7 +1391,7 @@ void main(){
           }
 
           function syncMode() {
-            const active = !motionQuery.matches && !glLost;
+            const active = !motionQuery.matches && !mobileRibbon.matches && !glLost;
             FEATURED.classList.toggle('ribbon-gl-ready', active);
             FEATURED.classList.toggle('ribbon-no-gl', !active && glLost);
             cancelAnimationFrame(frame);
@@ -1418,6 +1410,7 @@ void main(){
             glLost = false;
             syncMode();
           });
+          mobileRibbon.addEventListener('change', syncMode);
           motionQuery.addEventListener('change', syncMode);
           syncMode();
 

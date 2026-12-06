@@ -905,6 +905,12 @@ body.modal-open {
     gap: 24px;
     padding-bottom: 28px;
   }
+  .explore-wrap .explore { font-size: 15px; padding-inline: 14px; }
+  .hero-foot .explore-wrap {
+    column-gap: 8px;
+    align-self: stretch;
+    justify-content: space-between;
+  }
   .practice {
     max-width: min(420px, 90%);
     margin: 0;
@@ -2110,7 +2116,45 @@ html.lenis-stopped {
 .explore-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
 .hero-resume { text-decoration: underline; text-underline-offset: 4px; }
 .project-contribution { display: block; margin-top: 4px; font: 400 14px/1.35 var(--utility); }
-.ribbon-media-list { display: none; }
-.ribbon-gl-ready .ribbon-media-list { display: block; padding: 12px 4%; }
-.ribbon-media-list summary { cursor: pointer; }
+.ribbon-media-list { display: none; background: var(--bg); color: var(--ink); }
+.ribbon-section:is(.ribbon-gl-ready, .mobile-ribbon) .ribbon-media-list { display: block; padding: 14px max(4%, 20px); }
+.ribbon-media-list :is(summary, button) {
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--utility);
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.ribbon-media-list summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  list-style: none;
+}
+.ribbon-media-list summary::-webkit-details-marker { display: none; }
+.ribbon-media-list summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid var(--orange);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.ribbon-media-list[open] summary::after { transform: rotate(225deg); }
+.ribbon-media-list :is(summary, button):is(:hover, :focus-visible) { color: var(--orange); }
+.ribbon-media-list :is(summary, button):focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .ribbon-media-list button { display: block; padding: 8px 0; color: inherit; background: transparent; border: 0; text-align: left; }
+
+.mobile-ribbon .ribbon-fallback { display: block; height: 300vh; height: 300svh; padding: 0; }
+.mobile-ribbon .ribbon-mobile-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; padding-inline: max(4%, 20px);
+}
+.mobile-ribbon .ribbon-fallback-grid { display: flex; gap: 16px; }
+.mobile-ribbon .ribbon-fallback-card { flex: 0 0 100%; margin: 0; }
+@media (max-width: 760px) {
+  .work-section { padding-inline: max(4%, 20px); }
+}
