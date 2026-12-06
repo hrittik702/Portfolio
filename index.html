@@ -1123,20 +1123,30 @@ void main(){
             { x: 0.17, y: -0.245, s: 1.02, rot: -0.024, dirX: 0.75, dirY: -1 },
           ];
           const MOBILE_SLOTS = [
-            { x: -0.22, y: 0.2, s: 0.98, rot: -0.025, dirX: -1, dirY: 1 },
-            { x: 0.23, y: 0.16, s: 0.96, rot: 0.025, dirX: 1, dirY: 1 },
-            { x: -0.21, y: -0.04, s: 1.0, rot: 0.02, dirX: -1, dirY: 0.2 },
-            { x: 0.22, y: -0.09, s: 0.96, rot: -0.022, dirX: 1, dirY: -0.4 },
-            { x: -0.02, y: -0.31, s: 1.04, rot: 0.015, dirX: 0, dirY: -1 },
+            { x: -0.235, y: 0.21, s: 1.0, rot: -0.026, dirX: -1, dirY: 1 },
+            { x: 0.235, y: 0.145, s: 0.96, rot: 0.028, dirX: 1, dirY: 1 },
+            { x: -0.225, y: -0.055, s: 1.02, rot: 0.022, dirX: -1, dirY: 0.1 },
+            { x: 0.23, y: -0.125, s: 0.96, rot: -0.024, dirX: 1, dirY: -0.3 },
+            { x: -0.015, y: -0.335, s: 1.12, rot: 0.016, dirX: 0, dirY: -1 },
           ];
+
+          function ribbonMetrics() {
+            const scale = asp < 0.9 ? mix(1, 1.38, clamp((0.9 - asp) / 0.45)) : 1;
+            const cw = CARD_W * scale;
+            const ch = CARD_H * scale;
+            const step = cw + GAP * scale;
+            return { cw, ch, step };
+          }
 
           function grid(i) {
             const vh = 2 * GZ * tanH;
             const vw = vh * asp;
             const wide = asp >= 0.9;
             const slot = (wide ? DESKTOP_SLOTS : MOBILE_SLOTS)[i] || DESKTOP_SLOTS[0];
-            const cw = vw * (wide ? 0.215 : 0.4) * slot.s;
-            const ch = cw / (CARD_W / CARD_H);
+            const cardAspect = CARD_W / CARD_H;
+            const maxCw = vh * (wide ? 0.235 : 0.17) * cardAspect;
+            const cw = Math.min(vw * (wide ? 0.215 : 0.435), maxCw) * slot.s;
+            const ch = cw / cardAspect;
             return {
               x: slot.x * vw,
               y: slot.y * vh,
@@ -1211,17 +1221,17 @@ void main(){
           const Y = new THREE.Vector3(0, 1, 0);
           const vp = new THREE.Vector3();
 
-          function poseRibbon(c, head) {
+          function poseRibbon(c, head, rm) {
             const pos = c.geo.attributes.position;
-            const centre = head - c.i * STEP;
+            const centre = head - c.i * rm.step;
             for (let iy = 0; iy <= NY; iy++) {
               for (let ix = 0; ix <= NX; ix++) {
                 const k = iy * (NX + 1) + ix;
                 const lu = ix / NX - 0.5;
                 const lv = 0.5 - iy / NY;
-                at(centre + lu * CARD_W, op, ot);
+                at(centre + lu * rm.cw, op, ot);
                 up.copy(Y).addScaledVector(ot, -Y.dot(ot)).normalize();
-                vp.copy(op).addScaledVector(up, lv * CARD_H);
+                vp.copy(op).addScaledVector(up, lv * rm.ch);
                 pos.setXYZ(k, vp.x, vp.y, vp.z);
               }
             }
@@ -1262,7 +1272,7 @@ void main(){
           const RIB_A = 0.04;
           const RIB_B = 0.6;
 
-          function render() {
+          function render(hoverStep = 0.14) {
             const pp = p;
             const combineActive = pp > 0.8 && !document.body.classList.contains('modal-open');
             if (combineActive && lastPointer.active) hitTestAt(lastPointer.x, lastPointer.y);
@@ -1270,13 +1280,15 @@ void main(){
 
             for (const c of cards) {
               const goal = combineActive && c === activeHit ? 1 : 0;
-              c.hover += (goal - c.hover) * 0.14;
+              c.hover += (goal - c.hover) * hoverStep;
               if (Math.abs(goal - c.hover) < 0.001) c.hover = goal;
               c.mat.uniforms.hover.value = c.hover;
             }
 
+            const rm = ribbonMetrics();
             const rise = 1 - out(span(pp, 0, 0.14));
-            const run = mix(-12, 72, span(pp, 0, 0.58));
+            const startRun = asp < 0.9 ? -4 : -12;
+            const run = mix(startRun, 72, span(pp, 0, 0.58));
             const tracking = mix(0.015, -0.045, out(span(pp, 0, 0.22)));
             $('l1').style.transform = `translate3d(${run}vw,${rise * 8}vh,0)`;
             $('l2').style.transform = `translate3d(${-run}vw,${rise * 8}vh,0)`;
@@ -1298,16 +1310,17 @@ void main(){
             $('showcase-rule').style.transform = `scaleX(${ease(span(pp, 0.7, 0.88))})`;
 
             const pr = span(pp, RIB_A, RIB_B);
-            const head = mix(0, PATH_L + cards.length * STEP, pr);
+            const totalSpan = PATH_L + cards.length * rm.step;
+            const head = mix(0, totalSpan, pr);
             for (const c of cards) {
-              const s = head - c.i * STEP;
-              const end = PATH_L - CARD_W;
+              const s = head - c.i * rm.step;
+              const end = PATH_L - rm.cw;
               if (s < end) {
-                c.mesh.visible = s > CARD_W;
+                c.mesh.visible = s > rm.cw;
                 c.rect = null;
-                if (c.mesh.visible) poseRibbon(c, head);
+                if (c.mesh.visible) poseRibbon(c, head, rm);
               } else {
-                const st = mix(RIB_A, RIB_B, (end + c.i * STEP) / (PATH_L + cards.length * STEP));
+                const st = mix(RIB_A, RIB_B, (end + c.i * rm.step) / totalSpan);
                 const q = out(span(pp, st, st + 0.13));
                 c.mesh.visible = q > 0.001;
                 if (c.mesh.visible) poseGrid(c, q);
@@ -1378,7 +1391,11 @@ void main(){
           motionQuery.addEventListener('change', syncMode);
           syncMode();
 
-          function loop() {
+          let lastFrame = 0;
+
+          function loop(now) {
+            const dt = lastFrame ? Math.min(0.05, Math.max(0.004, (now - lastFrame) * 0.001)) : 1 / 60;
+            lastFrame = now;
             const rect = trackEl.getBoundingClientRect();
             const inView = rect.bottom > -120 && rect.top < innerHeight + 120;
             const canRun =
@@ -1388,14 +1405,14 @@ void main(){
               !document.body.classList.contains('modal-open');
 
             if (canRun && (inView || needsFirstPaint)) {
-              p += (target - p) * 0.09;
+              p += (target - p) * (1 - Math.exp(-5.6 * dt));
               if (Math.abs(target - p) < 0.00005) p = target;
               for (const c of cards) {
                 if (!c.v) continue;
                 if (inView && c.mesh.visible && c.v.paused) c.v.play().catch(() => {});
                 else if ((!inView || !c.mesh.visible) && !c.v.paused) c.v.pause();
               }
-              render();
+              render(1 - Math.exp(-9 * dt));
               needsFirstPaint = false;
             } else {
               pauseVideos();

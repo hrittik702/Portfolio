@@ -1137,6 +1137,7 @@ body.modal-open {
   width: 100%;
   height: 100%;
   display: block;
+  touch-action: pan-y;
 }
 #featured .showcase-header {
   position: absolute;
@@ -1243,10 +1244,73 @@ body.modal-open {
   max-height: 540px;
   background: #000;
 }
+@media (pointer: coarse) {
+  #featured #name {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
+  #track {
+    height: 420vh;
+  }
   #featured .ribbon-kicker {
-    top: 24px;
+    top: 22px;
     left: 4%;
+    font-size: 15px;
+  }
+  #featured .hl {
+    font-size: clamp(24px, 8.2vw, 42px);
+  }
+  #featured #l1 {
+    top: calc(50% - 1.56em);
+  }
+  #featured #l2 {
+    top: calc(50% + 0.58em);
+  }
+  #featured #l1 span {
+    margin-right: 4vw;
+  }
+  #featured #l2 span {
+    margin-left: 4vw;
+  }
+  #featured #cap {
+    width: min(88vw, 24em);
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  #featured .showcase-header {
+    top: clamp(22px, 4.4vh, 40px);
+  }
+  #featured .showcase-title {
+    font-size: clamp(28px, 8.2vw, 44px);
+  }
+  #featured .showcase-rule {
+    margin-top: 10px;
+    width: min(68vw, 320px);
+  }
+  .ribbon-fallback {
+    padding: 36px 4% 48px;
+  }
+  .ribbon-fallback-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+@media (max-height: 540px) {
+  #featured .ribbon-kicker {
+    top: 14px;
+    font-size: 13px;
+  }
+  #featured .showcase-header {
+    top: 14px;
+  }
+  #featured .showcase-title {
+    font-size: clamp(22px, 5.8vh, 36px);
+  }
+  #featured .showcase-rule {
+    margin-top: 6px;
+  }
+  #featured .hl {
+    font-size: clamp(22px, 8.8vh, 52px);
   }
 }
 
@@ -1790,6 +1854,19 @@ html.lenis-stopped {
   .service-notes {
     gap: 8px;
     margin-top: 34px;
+  }
+  .case-dialog {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100svh - 20px);
+  }
+  .case-content h2 {
+    font-size: clamp(26px, 7.2vw, 40px);
+    overflow-wrap: anywhere;
+  }
+  .case-summary {
+    margin: 14px 0 20px;
+    font-size: 16px;
   }
   .case-facts,
   .case-detail {
