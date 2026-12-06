@@ -392,6 +392,26 @@ header:focus {
 .menu-panel.open {
   animation: panel-in 0.42s var(--out) both;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel.open .menu-list > a {
+    animation: menu-link-in 320ms var(--out) 60ms backwards;
+  }
+  .menu-panel.open .menu-list > a:nth-child(2) {
+    animation-delay: 170ms;
+  }
+  .menu-panel.open .menu-list > a:nth-child(3) {
+    animation-delay: 280ms;
+  }
+  .menu-panel.open .menu-list > a:focus-visible {
+    animation: none;
+  }
+  @keyframes menu-link-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
 @keyframes panel-in {
   from {
     opacity: 0;
@@ -600,18 +620,6 @@ body.modal-open {
   display: block;
   width: fit-content;
 }
-.about.waiting .line {
-  transform: translateY(108%);
-}
-.about.revealing .line {
-  animation: line-in 0.9s var(--out) backwards;
-  animation-delay: calc(var(--i) * 110ms);
-}
-@keyframes line-in {
-  from {
-    transform: translateY(108%);
-  }
-}
 .about-meta {
   margin-block-start: auto;
   display: flex;
@@ -810,10 +818,7 @@ body.modal-open {
   .statement .line {
     display: inline;
   }
-  .statement.measured .group,
-  .statement.measured .line {
-    display: block;
-  }
+
 }
 @media (max-width: 700px) {
   .hero-content {
@@ -1061,7 +1066,11 @@ body.modal-open {
 }
 #track {
   display: none;
-  height: 560vh;
+  /* Release the sticky stage as the cards settle into their final grid. */
+  --ribbon-release: 0.72;
+  --ribbon-travel: 540;
+  height: calc((100 + var(--ribbon-travel) * var(--ribbon-release)) * 1vh);
+  height: calc((100 + var(--ribbon-travel) * var(--ribbon-release)) * 1svh);
 }
 .ribbon-section.ribbon-gl-ready #track {
   display: block;
@@ -1251,7 +1260,7 @@ body.modal-open {
 }
 @media (max-width: 760px) {
   #track {
-    height: 420vh;
+    --ribbon-travel: 380;
   }
   #featured .ribbon-kicker {
     top: 22px;

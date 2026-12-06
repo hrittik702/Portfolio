@@ -402,8 +402,14 @@ function initializePortfolio() {
       }
     }
     target.focus({ preventScroll: true });
-    if (smoothScroll) smoothScroll.scrollTo(target);
-    else
+    if (smoothScroll) {
+      const screens = Math.abs(target.getBoundingClientRect().top) / window.innerHeight;
+      smoothScroll.scrollTo(target, {
+        duration: Math.min(2.2, 0.65 + 0.38 * Math.sqrt(screens)),
+        easing: t => t * t * (3 - 2 * t),
+        lock: false,
+      });
+    } else
       target.scrollIntoView({
         block: 'start',
         behavior: reducedMotion.matches ? 'instant' : 'smooth',
@@ -602,63 +608,7 @@ function initializePortfolio() {
       letters.textContent = word.textContent;
       word.replaceChildren(letters);
     }
-    if ('IntersectionObserver' in window && !reducedMotion.matches) {
-      about.classList.add('waiting');
-      const originalLines = [...statement.childNodes].map((node) => node.cloneNode(true));
-      function restoreLines() {
-        if (!statement.classList.contains('measured')) return;
-        statement.classList.remove('measured');
-        statement.replaceChildren(...originalLines);
-      }
-      function measureLines() {
-        const lines = [];
-        let previousTop = -Infinity;
-        for (const word of statement.querySelectorAll('.about-word')) {
-          const top = word.getBoundingClientRect().top;
-          if (Math.abs(top - previousTop) > 1) lines.push([]);
-          lines[lines.length - 1].push(word);
-          previousTop = top;
-        }
-        const nodes = lines.flatMap((words, index) => {
-          const group = document.createElement('span'),
-            line = document.createElement('span');
-          group.className = 'group';
-          line.className = 'line';
-          line.style.setProperty('--i', index);
-          words.forEach((word, i) => {
-            if (i) line.append(' ');
-            line.append(word);
-          });
-          group.append(line);
-          return [group, ' '];
-        });
-        statement.classList.add('measured');
-        statement.replaceChildren(...nodes);
-        setTimeout(restoreLines, 930 + lines.length * 110);
-      }
-      window.addEventListener('resize', restoreLines, { passive: true, ...lifecycle });
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].intersectionRatio >= 0.2) {
-            if (window.innerWidth <= 900) measureLines();
-            about.classList.remove('waiting');
-            about.classList.add('revealing');
-            observer.disconnect();
-          }
-        },
-        { threshold: 0.2 }
-      );
-      observer.observe(about);
-      const onMotion = () => {
-        if (reducedMotion.matches) {
-          about.classList.remove('waiting', 'revealing');
-          restoreLines();
-          observer.disconnect();
-        }
-      };
-      reducedMotion.addEventListener('change', onMotion, lifecycle);
-      disposePage.push(() => observer.disconnect());
-    }
+
   }
 
   function setupCursor() {
@@ -854,7 +804,7 @@ function initializePortfolio() {
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.15) continue;
             if (!reducedMotion.matches) {
               if (entry.target.matches('.service-item') && window.gsap) {
                 gsap.from(entry.target.querySelector('summary').children, {
@@ -872,10 +822,10 @@ function initializePortfolio() {
             observer.unobserve(entry.target);
           }
         },
-        { rootMargin: '0px 0px -4% 0px' }
+        { rootMargin: '-72px 0px', threshold: 0.15 }
       );
       const targets = document.querySelectorAll(
-        '.about-meta, .project-row, ' +
+        '.project-row, ' +
           '.services-heading h2, .service-item, .contact-title, .contact-columns'
       );
       targets.forEach((target) => observer.observe(target));
