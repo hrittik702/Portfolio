@@ -1180,10 +1180,6 @@ body.modal-open {
 .project-column-labels {
   padding: 0 16px 12px;
 }
-.project-column-labels > :first-child,
-.service-column-labels > :first-child {
-  grid-column: 2;
-}
 .project-row {
   box-sizing: border-box;
   isolation: isolate;
@@ -1224,12 +1220,11 @@ body.modal-open {
   background: #fff;
   mix-blend-mode: difference;
   pointer-events: none;
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 0.45s cubic-bezier(0.44, 0, 0.56, 1);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s cubic-bezier(0.44, 0, 0.56, 1);
 }
 .project-row:is(:hover, :focus-visible)::after {
-  transform: scaleX(1);
+  clip-path: inset(0);
 }
 .project-row:is(:hover, :focus-visible) {
   z-index: 3;
