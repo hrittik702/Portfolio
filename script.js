@@ -720,7 +720,16 @@ window.addEventListener('pagehide',event => {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        if (!reducedMotion.matches) entry.target.classList.add('scroll-enter');
+        if (!reducedMotion.matches) {
+          if (entry.target.matches('.service-item') && window.gsap) {
+            gsap.from(entry.target.querySelector('summary').children, {
+              y: 8, opacity: 0, duration: 0.38, stagger: 0.035,
+              ease: 'power2.out', clearProps: 'transform,opacity'
+            });
+          } else {
+            entry.target.classList.add('scroll-enter');
+          }
+        }
         observer.unobserve(entry.target);
       }
     }, { rootMargin: '0px 0px -4% 0px' });
@@ -729,7 +738,17 @@ window.addEventListener('pagehide',event => {
       '.services-heading h2, .service-item, .contact-title, .contact-columns'
     );
     targets.forEach(target => observer.observe(target));
-    disposePage.push(() => observer.disconnect());
+    function finishToolkitEntrance() {
+      window.gsap?.getTweensOf(serviceList.querySelectorAll('summary > *'))
+        .forEach(tween => tween.progress(1));
+    }
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) finishToolkitEntrance();
+    }, lifecycle);
+    disposePage.push(() => {
+      observer.disconnect();
+      finishToolkitEntrance();
+    });
   }
 
   function resetPointer() {
@@ -771,29 +790,72 @@ window.addEventListener('pagehide',event => {
   pointerCapable.addEventListener('change', resetPointer);
 
   for (const row of serviceList.querySelectorAll('details')) {
+    const summary = row.querySelector('summary');
+    const panel = row.querySelector('.service-panel');
     let hoverOpened = false;
-    row.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'mouse' || row.open) return;
-      hoverOpened = true;
+    let targetOpen = row.open;
+    let tween = null;
+    const isExpanded = () => tween ? targetOpen : row.open;
+
+    function setExpanded(open) {
+      if (isExpanded() === open) return;
+      targetOpen = open;
+      tween?.kill();
+      if (!window.gsap || reducedMotion.matches) {
+        row.open = open;
+        return;
+      }
+
+      // Keep the native disclosure open until its closing animation finishes.
+      const wasClosed = !row.open;
       row.open = true;
+      panel.style.overflow = 'clip';
+      panel.inert = !open;
+      if (wasClosed) gsap.set(panel, {height: 0, opacity: 0});
+      tween = gsap.to(panel, {
+        height: open ? 'auto' : 0,
+        opacity: open ? 1 : 0,
+        duration: open ? 0.34 : 0.22,
+        ease: open ? 'power3.out' : 'power2.inOut',
+        onComplete() {
+          row.open = open;
+          panel.inert = false;
+          gsap.set(panel, {clearProps: 'height,opacity,overflow'});
+          tween = null;
+        }
+      });
+    }
+
+    row.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || isExpanded()) return;
+      hoverOpened = true;
+      setExpanded(true);
     }, lifecycle);
 
     function collapseAfterHover() {
       if (hoverOpened && !row.matches(':hover, :focus-within')) {
-        row.open = false;
         hoverOpened = false;
+        setExpanded(false);
       }
     }
     row.addEventListener('pointerleave', collapseAfterHover, lifecycle);
     row.addEventListener('focusout', () => queueMicrotask(collapseAfterHover), lifecycle);
-    row.querySelector('summary').addEventListener('click', () => { hoverOpened = false; }, lifecycle);
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      hoverOpened = false;
+      setExpanded(!isExpanded());
+    }, lifecycle);
     row.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && row.open) {
-        row.querySelector('summary').focus();
-        row.open = false;
+      if (event.key === 'Escape' && isExpanded()) {
+        summary.focus();
         hoverOpened = false;
+        setExpanded(false);
       }
     }, lifecycle);
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) tween?.progress(1);
+    }, lifecycle);
+    disposePage.push(() => tween?.kill());
   }
 
   function showStudy(project, trigger) {
